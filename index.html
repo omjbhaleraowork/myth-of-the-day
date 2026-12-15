@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Myth of the Day - Discover a new legend from world mythology every day. Short, original retellings of timeless stories from Greek, Norse, Egyptian, and more.">
+  <title>Myth of the Day — Daily Legends from World Mythology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="Myth of the Day home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Myth <span class="brand-of">of the</span> Day</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="#/" data-route="home">Today</a>
+        <a class="nav-link" href="#/archive" data-route="archive">Archive</a>
+        <a class="nav-link" href="#/about" data-route="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container main-content" tabindex="-1">
+    <!-- Rendered by app.js -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="footer-name">Myth of the Day</span>
+      </div>
+      <p class="footer-tagline">One timeless story, every day.</p>
+      <div class="footer-links">
+        <a href="#/archive">Archive</a>
+        <a href="#/about">About</a>
+        <a href="mailto:hello@example.com" id="contact-link">Contact</a>
+      </div>
+      <p class="footer-note">&copy; <span id="footer-year"></span> Myth of the Day. Original retellings of public-domain myths.</p>
+    </div>
+  </footer>
+
+  <script src="myths.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+/**
+ * MYTHS DATA
+ * -----------
+ * Add new myths to the MYTHS array. Each entry needs a unique `id`.
+ * These are original retellings of public-domain myths.
+ *
+ * Fields:
+ *  - id: unique slug (used in the URL hash)
+ *  - title: myth title
+ *  - origin: culture/tradition
+ *  - region: geographic area
+ *  - theme: short theme label
+ *  - readTime: estimated read time
+ *  - summary: one-line teaser (shown on cards)
+ *  - story: array of paragraphs (the retelling)
+ *  - moral: a short takeaway line
+ *  - sourceNote: public-domain source note
+ */
+const MYTHS = [
+  {
+    id: "prometheus-fire",
+    title: "Prometheus Steals Fire",
+    origin: "Greek",
+    region: "Ancient Greece",
+    theme: "Defiance & Gift",
+    readTime: "2 min read",
+    summary: "A Titan defies the king of the gods to give humanity a spark that will change everything.",
+    story: [
+      "In the early days, when humans huddled in the cold and dark, the gods kept fire for themselves on high Olympus. Zeus, wary of mortal ambition, declared that the flame would never leave his halls. To him, fire was power, and power was not meant for fragile hands.",
+      "Prometheus, a Titan who had shaped humankind from clay, could not bear to watch them suffer. He saw their cleverness, their hunger to create, and he loved them for it. So he crept into the divine workshops, lit a hollow fennel stalk from the sacred blaze, and carried the glowing ember down to earth hidden against his chest.",
+      "When the first fires bloomed among mortals, the world changed. Meat was cooked, tools were forged, and nights became places of stories instead of fear. Humanity took its first real step toward civilization.",
+      "Zeus raged at the theft. He chained Prometheus to a lonely mountainside, where an eagle visited him each day. Yet the gift could not be taken back. The fire already lived in human hands—and in human minds."
+    ],
+    moral: "A single brave act can ignite a future no power can undo.",
+    sourceNote: "Inspired by ancient Greek mythic tradition (public domain)."
+  },
+  {
+    id: "odin-eye",
+    title: "Odin's Price for Wisdom",
+    origin: "Norse",
+    region: "Scandinavia",
+    theme: "Sacrifice & Wisdom",
+    readTime: "2 min read",
+    summary: "The Allfather trades something precious for a drink from the well of knowledge.",
+    story: [
+      "Odin, the Allfather, ruled from Asgard but was never satisfied with what he knew. He understood that a ruler who cannot see the truth is only guessing, and the fate of the worlds—woven toward Ragnarök—demanded more than guesses.",
+      "Beneath the roots of Yggdrasil, the great world-tree, lay Mímir's well. Its waters held memory and wisdom deeper than any sea. Mímir, its guardian, knew the value of every sip. When Odin arrived and asked to drink, Mímir named his price: one of Odin's eyes.",
+      "Odin did not bargain. He tore out his own eye and placed it in the well's dark water. The surface rippled, accepted the offering, and Mímir handed him the horn. Odin drank, and the weight of hidden knowledge settled behind his remaining eye.",
+      "He returned to Asgard changed—poorer in sight, richer in vision. From then on, Odin was the one-eyed god who saw further than any being with two."
+    ],
+    moral: "True wisdom often asks for something you are afraid to lose.",
+    sourceNote: "Inspired by Norse mythic tradition preserved in the Poetic and Prose Eddas (public domain)."
+  },
+  {
+    id: "amaterasu-cave",
+    title: "Amaterasu and the Heavenly Cave",
+    origin: "Japanese",
+    region: "Japan",
+    theme: "Light & Community",
+    readTime: "2 min read",
+    summary: "When the sun goddess hides in grief, the world goes dark—and the gods must lure her back.",
+    story: [
+      "Amaterasu, goddess of the sun, brought warmth and order to the heavens. But her brother Susanoo, wild and reckless, tore through her realm—ruining her fields, startling her attendants, and leaving chaos in his wake. Wounded by his disrespect, Amaterasu retreated into a rocky cave and sealed the entrance behind her.",
+      "Without her, light vanished. Crops withered, spirits grew restless, and a cold gloom settled over heaven and earth alike. The other gods gathered outside the cave and pleaded, but the stone would not move.",
+      "Then the goddess Ame-no-Uzume hatched a plan. She overturned a tub, danced wildly upon it, and made the gathered gods roar with laughter. Curious at the sound of joy in a darkened world, Amaterasu cracked the cave open and asked what could possibly be so funny.",
+      "\"We celebrate,\" they said, \"because we have found a deity more radiant than you.\" As Amaterasu peeked out, they held up a mirror. Startled by her own brilliance reflected back, she stepped forward—and the gods pulled her into the light.",
+      "The cave was sealed behind her, and the sun returned to the sky."
+    ],
+    moral: "Even the brightest light can falter; sometimes it takes community to bring it back.",
+    sourceNote: "Inspired by Japanese Shinto mythic tradition (public domain)."
+  },
+  {
+    id: "ra-secret-name",
+    title: "Ra and the Secret Name",
+    origin: "Egyptian",
+    region: "Ancient Egypt",
+    theme: "Cunning & Power",
+    readTime: "2 min read",
+    summary: "The goddess Isis uses patience and craft to learn the sun god's most guarded secret.",
+    story: [
+      "Ra, the sun god, ruled the world by the power of his many names. Yet his true name—the one that held his deepest power—was hidden in his heart, known to no one. As Ra aged, he drooled as he slept, and his saliva fell upon the earth.",
+      "Isis, wise and ambitious, gathered the divine clay and shaped it into a serpent. She placed it along Ra's path, and when he passed, the serpent struck. The venom burned through him with a pain he could not name, for he himself had not created it.",
+      "Writhing, Ra called for the gods to help him. Isis came forward and said, \"I can heal you, but only if I know your true name. A spell works only when it speaks the name of its target.\"",
+      "Ra resisted, offering lesser names, but the poison would not yield. At last, worn down by pain, he let the secret name pass from his heart to hers. Isis spoke it, wove her spell, and the venom left him.",
+      "Ra lived, but something had shifted. The knowledge of his secret now belonged to another, and with it, a share of his power."
+    ],
+    moral: "Power guarded by pride can be undone by patience and wit.",
+    sourceNote: "Inspired by ancient Egyptian mythic tradition (public domain)."
+  },
+  {
+    id: "ganesha-race",
+    title: "Ganesha and the Race Around the World",
+    origin: "Indian",
+    region: "India",
+    theme: "Wisdom & Devotion",
+    readTime: "2 min read",
+    summary: "Two brothers race to circle the world, but only one understands what 'the world' truly means.",
+    story: [
+      "One day, the sage Narada brought a magnificent fruit to the divine household of Shiva and Parvati, declaring it a prize for the one who could circle the world three times and return first. Their two sons, Kartikeya and Ganesha, both wanted it.",
+      "Kartikeya, swift and bold, leapt onto his peacock and soared across mountains, oceans, and forests. He flew with the confidence of youth, certain that speed would win the day.",
+      "Ganesha, round-bellied and riding a small mouse, knew he could never match his brother's pace. He stood still for a moment, thinking. Then he smiled, folded his hands, and walked slowly around his parents three times.",
+      "When Kartikeya returned, breathless and triumphant, he found Ganesha already holding the fruit. \"How?\" he demanded. Ganesha bowed and said, \"My parents are my world. To circle them is to circle all that matters.\"",
+      "Shiva and Parvati smiled. The fruit was his, not because he was fastest, but because he understood the meaning behind the challenge."
+    ],
+    moral: "Cleverness is not just speed of body, but clarity of mind.",
+    sourceNote: "Inspired by Hindu mythic tradition (public domain)."
+  },
+  {
+    id: "inanna-descent",
+    title: "Inanna's Descent to the Underworld",
+    origin: "Mesopotamian",
+    region: "Ancient Sumer",
+    theme: "Courage & Renewal",
+    readTime: "2 min read",
+    summary: "The queen of heaven journeys into the land of the dead and returns transformed.",
+    story: [
+      "Inanna, queen of heaven, set her sights on the one realm she did not rule: the underworld, governed by her sister Ereshkigal. Dressed in her finest regalia—crown, jewels, and royal robes—she descended through seven gates, determined to claim power there too.",
+      "At each gate, the keeper demanded a piece of her finery. Her crown, her necklace, her staff, her garments—one by one, they were taken. By the time she stood before her sister's throne, Inanna was stripped of everything that marked her as a queen.",
+      "Ereshkigal struck her down. Inanna hung lifeless, and with her absence the world above began to wither. But Inanna had planned ahead. Her faithful servant sought help, and the gods fashioned two small beings who slipped into the underworld and comforted Ereshkigal in her pain.",
+      "Grateful, Ereshkigal granted them a boon. They asked for Inanna's body and restored her to life. Inanna rose and returned to the world above—but she was no longer the same. She had learned that even a queen must face loss to truly understand life."
+    ],
+    moral: "Going through darkness can strip us down, but it can also remake us.",
+    sourceNote: "Inspired by the ancient Sumerian mythic tradition (public domain)."
+  },
+  {
+    id: "hero-twins",
+    title: "The Hero Twins and the Lords of Death",
+    origin: "Mayan",
+    region: "Mesoamerica",
+    theme: "Resilience & Cleverness",
+    readTime: "3 min read",
+    summary: "Two brothers outwit the rulers of the underworld in a deadly game of tricks.",
+    story: [
+      "Hunahpu and Xbalanque, the Hero Twins, were ballplayers whose games echoed so loudly they disturbed the Lords of Xibalba, the underworld. Annoyed by the noise, the lords summoned the twins to their dark realm, hoping to destroy them as they had destroyed the twins' father before them.",
+      "Xibalba was a place of traps. There were houses of darkness, blades, jaguars, and fire. But the twins were clever. They sent a mosquito ahead to learn the lords' names, refusing to be fooled by wooden decoys. When challenged to deadly trials, they used wit instead of brute force, surviving each night by outthinking the danger.",
+      "At last, the lords demanded a ballgame. The twins played along, even allowing themselves to be \"defeated\" when the game required it. They were burned and their remains cast into a river—but this, too, was part of their plan. From the water they returned, disguised as humble performers.",
+      "They performed miracles before the lords, even sacrificing and reviving each other. Delighted, the lords begged to be part of the trick. The twins obliged—and did not bring them back.",
+      "With the lords humbled, the Hero Twins rose from Xibalba. One became the sun, the other the moon, and their story became a promise that cleverness and courage can outlast even death."
+    ],
+    moral: "When force fails, wit and resilience can change the game.",
+    sourceNote: "Inspired by the Mayan Popol Vuh tradition (public domain)."
+  },
+  {
+    id: "maui-sun",
+    title: "Māui Snares the Sun",
+    origin: "Polynesian",
+    region: "Hawaiʻi / Polynesia",
+    theme: "Ingenuity & Perseverance",
+    readTime: "2 min read",
+    summary: "A demigod lassos the sun itself to give his people longer days.",
+    story: [
+      "In the old days, the sun raced across the sky in a hurry. It rose, sprinted overhead, and plunged into the sea before people could finish their work. Clothes stayed damp, food took too long to cook, and there was never enough daylight to live fully.",
+      "Māui, the clever demigod, listened to his mother's complaints and decided the sun needed to be taught a lesson. He gathered strong ropes, some say woven from his sister's hair, and climbed to the mountain where the sun rose. There he built a wall of stone and waited.",
+      "When the sun's first blazing rays appeared, Māui looped his ropes around them and held tight. The sun thrashed and burned, furious at being caught. \"Let me go!\" it roared. But Māui held on. \"You move too fast,\" he said. \"My people need more time.\"",
+      "They struck a bargain. The sun would slow its journey across the sky, and Māui would let it go. From that day on, the days were long enough for work, rest, and stories told in the golden light of evening.",
+      "People say that when the sun stretches low at the end of the day, it is still remembering the ropes of Māui."
+    ],
+    moral: "Big problems can yield to bold ideas and stubborn effort.",
+    sourceNote: "Inspired by Polynesian (Hawaiian/Māori) mythic tradition (public domain)."
+  }
+];
