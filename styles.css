@@ -795,6 +795,12 @@ button {
   color: var(--gold-soft);
 }
 
+.email-note {
+  font-size: 14px;
+  color: #b8ada0;
+  overflow-wrap: anywhere;
+}
+
 /* ===========================
    Story detail page
    =========================== */

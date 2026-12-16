@@ -157,5 +157,147 @@ const MYTHS = [
     ],
     moral: "Big problems can yield to bold ideas and stubborn effort.",
     sourceNote: "Inspired by Polynesian (Hawaiian/Māori) mythic tradition (public domain)."
+  },
+  {
+    id: "persephone-pomegranate",
+    title: "Persephone and the Pomegranate Seeds",
+    origin: "Greek",
+    region: "Ancient Greece",
+    theme: "Seasons & Longing",
+    readTime: "2 min read",
+    summary: "A mother’s grief and a daughter’s choice divide the year between light and shadow.",
+    story: [
+      "Persephone, daughter of Demeter, goddess of the harvest, was gathering flowers in a sunny meadow when the earth split beneath her feet. Hades, lord of the underworld, rose in his chariot and carried her down into the dark—before her mother could reach her.",
+      "Demeter wandered the world with a torch, searching and grieving, and as her sorrow deepened the fields went barren. Crops withered, and hunger spread among mortals. At last Zeus ordered Hades to release Persephone, for the earth could not live without her return.",
+      "Persephone was glad to go home, but before she left she ate pomegranate seeds in the underworld. In the old logic of the gods, food shared in that realm bound a guest to it. Because she had tasted its fruit, she could not stay above forever.",
+      "So the year was divided. When Persephone returns to her mother, Demeter rejoices and the earth blooms. When she descends again, Demeter mourns—and the world grows cold and quiet until spring.",
+      "That is why the seasons turn: a mother’s joy, a daughter’s journey, and seeds that tie them both to two worlds."
+    ],
+    moral: "Even in loss, cycles of return teach us how grief—and the year—must eventually turn.",
+    sourceNote: "Inspired by ancient Greek mythic tradition (public domain)."
+  },
+  {
+    id: "thor-world-serpent",
+    title: "Thor Fishes for the World Serpent",
+    origin: "Norse",
+    region: "Scandinavia",
+    theme: "Courage & Fate",
+    readTime: "2 min read",
+    summary: "Thor rows to the edge of the world with a fishing line—and something ancient answers.",
+    story: [
+      "Thor had heard of a challenge few would dare: in the deep ocean lurked Jormungandr, the World Serpent, so vast it encircled the earth and bit its own tail. To face it was to face the end of the world itself, early.",
+      "Thor sought a boat far out at sea. The giant Hymir owned one, but spoke of fishing only in nearby shallows. Thor would not be limited. He brought a mighty ox head for bait, and together they rowed beyond the familiar waters, out where the sea darkens.",
+      "There Thor cast his line and let the bait sink into the fathomless deep. The serpent struck. Thor planted his feet so hard they crashed through the bottom of the boat, braced against the gunwale, and pulled with all the strength of a god. Ocean boiled around them as the serpent rose, dripping and hissing.",
+      "Face to face, Thor raised his hammer. But Hymir, terrified, cut the fishing line. Jormungandr slipped back into the depths with a roar that shook the waves, and Thor stood empty-handed, furious—and already vowing to meet it again.",
+      "The two are fated to fight at Ragnarök, the end of days. Until then, Thor fishes on: a warning that some battles are postponed, not avoided."
+    ],
+    moral: "Bravery means facing the deep danger you cannot yet defeat—and returning unafraid.",
+    sourceNote: "Inspired by Norse mythic tradition preserved in the Poetic Edda (public domain)."
+  },
+  {
+    id: "urashima-taro",
+    title: "Urashima Taro and the Undersea Palace",
+    origin: "Japanese",
+    region: "Japan",
+    theme: "Time & Wonder",
+    readTime: "3 min read",
+    summary: "A kind fisherman visits an undersea palace—and discovers time moves differently below the waves.",
+    story: [
+      "Urashima Taro was a poor but kind-hearted fisherman. One day he found village children tormenting a small turtle, and he rescued it, carrying it gently to the shore and setting it free in the sea. The turtle looked back at him as if it understood.",
+      "Days later the turtle returned, now great and shining, and offered him a ride to the Dragon Palace of the sea god, to thank him for his mercy. Urashima climbed onto its back and sank beneath the waves to coral gates and halls of pearl and crystal.",
+      "There Princess Otohime welcomed him with feasts, music, and wonders. Days passed like moments. But at last Urashima thought of his aging parents and his home, and asked—though the princess’s eyes filled with tears—to return.",
+      "She gave him a jewelled box, the tamatebako, and begged him never to open it. When he surfaced, his village was strange: no house he knew, no face he recognized. Generations had passed while he was below. Disoriented and heartsick, he lifted the lid.",
+      "A white mist curled out, and in that instant the years he had borrowed caught up with him. Urashima became an old man at last in his own village—and people learned that even paradise cannot hold back time."
+    ],
+    moral: "Wonder can carry us far from home, but time waits for no one—not even in paradise.",
+    sourceNote: "Inspired by Japanese folk tradition (public domain)."
+  },
+  {
+    id: "isis-searches-osiris",
+    title: "Isis Searches for Osiris",
+    origin: "Egyptian",
+    region: "Ancient Egypt",
+    theme: "Love & Perseverance",
+    readTime: "3 min read",
+    summary: "Murdered and scattered, a king is found piece by piece by a love that refuses to let go.",
+    story: [
+      "Osiris was a beloved king of Egypt who taught people farming, law, and craft. His brother Set, consumed by envy, built a beautiful coffin fitted secretly to Osiris’s own body. At a feast he invited Osiris to lie in it—and slammed the lid, sealing his brother inside. The coffin was cast into the Nile and drifted to the sea.",
+      "Isis, Osiris’s wife, refused despair. Disguising herself as an ordinary woman, she travelled the river asking everyone she met—especially children—what they had seen. At last she learned the coffin had washed ashore at Byblos, where a tree had grown around it and a king had made it a palace pillar. Isis won it back with patience and kindness, freed her husband’s body, and carried it home.",
+      "But Set found the hiding place and, in rage, tore Osiris’s body into pieces and scattered them across Egypt. Undaunted, Isis took a reed boat and searched the marshes, gathering each piece, aided by gods and creatures along the way. Where she found a part, she laid it to rest with rites.",
+      "Piece by piece she made him whole again, fanning breath into him with her wings. Osiris stirred—but he could not return fully to the living world. He became king of the dead, keeper of rebirth and the rising Nile, while Isis carried on, protecting the son he left her: Horus.",
+      "Egypt was not made clean of grief. It was made whole by devotion—and by a love stubborn enough to search a country, piece by piece."
+    ],
+    moral: "Devotion is patient work: gathering what is broken, piece by piece, until hope can live again.",
+    sourceNote: "Inspired by ancient Egyptian mythic tradition (public domain)."
+  },
+  {
+    id: "savitri-death",
+    title: "Savitri Outwits Death",
+    origin: "Indian",
+    region: "India",
+    theme: "Love & Wisdom",
+    readTime: "3 min read",
+    summary: "Given one year with the husband she chose, Savitri follows Death himself—and wins him with questions.",
+    story: [
+      "Princess Savitri chose Satyavan, a woodcutter’s son living simply in the forest, though a sage warned her he was fated to die within the year. She would not choose safety over love. They married and lived humbly, happily, counting the days she knew were numbered.",
+      "When the day came, Satyavan fell ill under a tree in the forest. A radiant figure stood by: Yama, god of death. Yama took Satyavan’s soul and turned to carry it away. But Savitri followed, refusing to leave, and spoke of duty, devotion, and the path they had chosen together.",
+      "Yama, honoured by her resolve, offered her boons—anything except her husband’s life. She asked shrewdly, one by one: sight for her blind father-in-law, riches for his ruined kingdom, a hundred sons for her own father. Each time Yama granted it, and each time she asked for a little more.",
+      "At last she asked for sons of her own—by Satyavan. Yama had already promised it. A man cannot have sons by a dead husband, and Death’s own word could not be broken. Trapped by his boon, Yama freed Satyavan’s soul and sent them both back to the forest.",
+      "Savitri returned to find her husband waking beneath the tree, as if from deep sleep. Love had not shouted or fought. It had reasoned, endured, and asked exactly the right question."
+    ],
+    moral: "Love is strongest when joined with patience, courage, and clear thinking.",
+    sourceNote: "Inspired by the Mahabharata tradition of India (public domain)."
+  },
+  {
+    id: "gilgamesh-secret-life",
+    title: "Gilgamesh Seeks the Secret of Life",
+    origin: "Mesopotamian",
+    region: "Ancient Mesopotamia",
+    theme: "Mortality & Meaning",
+    readTime: "3 min read",
+    summary: "A king who has everything searches for a way to live forever—and learns what truly lasts.",
+    story: [
+      "Gilgamesh, mighty king of Uruk, had strength, fame, and walls no enemy could break. Then his dearest friend Enkidu died, and grief cracked his pride open. He could not bear it: if Enkidu could die, so could he. He set out to find Utnapishtim, the one man the gods had granted eternal life.",
+      "The road was a journey through the impossible. Gilgamesh crossed mountains where scorpion-men guard the gate of the sun, passed through darkness where no light falls, and reached a garden of gem-bearing trees at the edge of the world. A ferryman rowed him across the Waters of Death to the sage who had survived the great flood.",
+      "Utnapishtim told him of a plant on the ocean floor, the Old Man Becomes Young, that could restore youth. Gilgamesh tied stones to his feet and dived, seized the plant, and rose with it clutched in his hands—the secret of life at last.",
+      "On the road home he stopped to bathe in a cool pool and left the plant unguarded on the bank. A serpent smelled it, stole it, and shed its skin as it slipped away—renewed, while the king watched, empty-handed.",
+      "Gilgamesh returned to Uruk and walked its great walls with his ferryman. He could not outrun death. But the city he built, and the friend he loved, and the story itself would outlast them both."
+    ],
+    moral: "We cannot outrun death, but love, deeds, and stories can outlast us.",
+    sourceNote: "Inspired by the Epic of Gilgamesh, the ancient Mesopotamian tradition (public domain)."
+  },
+  {
+    id: "feathered-serpent-maize",
+    title: "The Feathered Serpent and the People of Maize",
+    origin: "Mayan",
+    region: "Mesoamerica",
+    theme: "Creation & Nourishment",
+    readTime: "3 min read",
+    summary: "The gods try mud, then wood—but only people made from maize can truly remember their makers.",
+    story: [
+      "In the beginning, as the Popol Vuh tells it, the creator gods—Tepeu and Gucumatz, the Feathered Serpent—looked at an empty world and decided to make beings who could speak, remember, and nourish the earth in return. First they shaped a person from mud.",
+      "The mud person could talk, but had no understanding. It softened and dissolved in water, stood unsteadily, and thanked no one. The gods saw their first attempt could not hold the life they meant to give, and they unmade it.",
+      "Next they carved people from wood. These figures were strong and multiplied, working without rest—but they had no souls and no gratitude. Arrogant and unmindful of their creators, they filled the world with noise and pride, until a great flood washed the wooden people away.",
+      "So the gods ground yellow maize and white maize and gave it form. The maize people had flesh that could feel, a mind that could remember, and hearts that could give thanks. They spoke to the gods and the gods answered through rain, wind, and the turning seasons.",
+      "That is why maize stands at the center of life in these stories: we are made of what truly nourishes us, and gratitude is what keeps the bond between makers and made alive."
+    ],
+    moral: "We are shaped by what truly nourishes us—and gratitude keeps that bond alive.",
+    sourceNote: "Inspired by the Mayan Popol Vuh tradition (public domain)."
+  },
+  {
+    id: "pele-fire-goddess",
+    title: "Pele, the Fire Goddess",
+    origin: "Polynesian",
+    region: "Hawaiʻi",
+    theme: "Fire & Creation",
+    readTime: "2 min read",
+    summary: "The fire goddess journeys island to island, settling at last in a crater of living flame.",
+    story: [
+      "Pele was a goddess of fire and volcanoes, born far across the sea. Driven by quarrels and a restless, searching heart, she journeyed north in a canoe, following signs and dreams toward a new chain of islands rising from the Pacific.",
+      "On Kauaʻi she dug for a home with her digging stick, calling fire up from the earth—but the pit did not satisfy her. She moved on to Oʻahu, then Molokaʻi, then Maui, trying each island, none vast or fierce enough to hold her fire the way she needed.",
+      "At last she came to the island of Hawaiʻi and climbed its great mountain, Kīlauea. There, in the crater of Halemaʻumaʻu, she found her true seat. Her chanting and dancing shook the ground, and the island began to grow—lava building new land grain by burning grain.",
+      "Pele is honored with offerings of flowers, fruit, and respect, and her story is still told in chant and hula. Her fire destroys forests and homes, yet the same flow lays down fertile earth and lengthens the island’s shores."],
+    moral: "The forces that destroy can also create—power asks for respect, not fear alone.",
+    sourceNote: "Inspired by Hawaiian mythic tradition (public domain)."
   }
 ];

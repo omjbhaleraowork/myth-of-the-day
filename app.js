@@ -121,7 +121,7 @@
   function renderHome() {
     const today = new Date();
     const daily = getDailyMyth(today);
-    const others = MYTHS.filter((m) => m.id !== daily.id).slice(0, 3);
+    const others = MYTHS.filter((m) => m.id !== daily.id).slice(-3).reverse();
     const excerpt = daily.story[0];
 
     return (
@@ -180,14 +180,15 @@
         "</div>" +
       "</section>" +
 
-      '<aside class="support-banner" aria-label="Support">' +
+      '<aside class="support-banner" aria-label="Share your story">' +
         '<div class="support-banner-text">' +
-          "<h3>Love these stories?</h3>" +
-          "<p>This is a small independent project. You can support it by sharing a story with a friend, or by grabbing a recommended mythology book.</p>" +
+          "<h3>Know a legend we should tell?</h3>" +
+          "<p>Every culture carries stories worth remembering. Send us a myth from your home, family, or favorite tradition&mdash;we may feature it on Myth of the Day.</p>" +
         "</div>" +
         '<div class="support-actions">' +
-          '<a class="btn-secondary" href="https://www.amazon.com/s?k=mythology+books" target="_blank" rel="noopener noreferrer">Recommended books</a>' +
-          '<a class="btn-ghost" href="#/about">About this project <span aria-hidden="true">&rarr;</span></a>' +
+          '<a class="btn-secondary" href="https://forms.gle/JWvRCdUQ729AjEUw8" target="_blank" rel="noopener noreferrer">Share your story</a>' +
+          '<a class="btn-ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=mythofthedayforyou@gmail.com&su=' + encodeURIComponent("Story submission — Myth of the Day") + '" target="_blank" rel="noopener noreferrer">Or email us <span aria-hidden="true">&rarr;</span></a>' +
+          '<span class="email-note">mythofthedayforyou@gmail.com</span>' +
         "</div>" +
       "</aside>"
     );
@@ -322,7 +323,7 @@
       '<div class="about-page">' +
         '<p class="section-label">About</p>' +
         '<h1 class="page-title">Stories that outlived empires.</h1>' +
-        '<p class="page-intro">Myth of the Day is a small project that shares one short legend from world mythology every day&mdash;retold simply, with respect for where it came from.</p>' +
+        '<p class="page-intro">Myth of the Day is a small place to pause and read one legend from world mythology&mdash;retold simply, with respect for where it came from.</p>' +
 
         '<div class="about-content">' +
           '<div class="about-block">' +
@@ -333,34 +334,23 @@
 
           '<div class="about-block">' +
             "<h2>How it works</h2>" +
-            "<p>Each day the homepage features a different myth. You can also browse the full archive by culture and read at your own pace.</p>" +
-            "<p>Every retelling here is written originally for this project and based on public-domain mythic traditions.</p>" +
+            "<p>Each day the homepage features a different myth. You can also browse the full archive by culture, or hit <em>Random</em> when you want a surprise.</p>" +
+            "<p>Every retelling here is written originally for this project and inspired by public-domain mythic traditions.</p>" +
           "</div>" +
 
           '<div class="about-block">' +
-            "<h2>How this can make money (the plan)</h2>" +
-            "<p>This site is built to be low-maintenance and easy to grow. A few honest ways it can earn a small, consistent income:</p>" +
-            "<ul>" +
-              "<li><strong>Affiliate links</strong> &mdash; recommend mythology books or courses (e.g., Amazon Associates) and earn a small commission per sale.</li>" +
-              "<li><strong>Display ads</strong> &mdash; add a light ad network (like Google AdSense) once traffic grows.</li>" +
-              "<li><strong>Support/donations</strong> &mdash; a &ldquo;Buy me a coffee&rdquo; or Ko-fi link for readers who want to support the project.</li>" +
-              "<li><strong>Digital product</strong> &mdash; sell a themed bundle later (e.g., a printable mythology guide or a quiz pack).</li>" +
-            "</ul>" +
+            "<h2>A note on the stories</h2>" +
+            "<p>These are short retellings, not academic translations. The goal is to keep the heart of each story clear and readable while honoring its roots.</p>" +
           "</div>" +
 
           '<div class="about-block about-callout">' +
-            "<h2>How to grow it (free)</h2>" +
-            "<ul>" +
-              "<li>Post one story a day on social media with a link back to the site.</li>" +
-              "<li>Add a new myth to the archive every week (consistency matters more than volume).</li>" +
-              "<li>Share in history/mythology communities (Reddit, Discord, forums) where it&rsquo;s genuinely useful.</li>" +
-              "<li>Use clear titles so people can find stories through search (e.g., &ldquo;Prometheus steals fire &ndash; Greek myth&rdquo;).</li>" +
-            "</ul>" +
-          "</div>" +
-
-          '<div class="about-block">' +
-            "<h2>Add your own myths</h2>" +
-            "<p>The stories live in <code>myths.js</code>. To add one, copy an existing entry, give it a unique <code>id</code>, and write your own retelling. The site will pick it up automatically.</p>" +
+            "<h2>Share a legend</h2>" +
+            "<p>Know a myth from your culture, family, or childhood? Send it to us. We read every submission and may feature selected stories on the site (with credit, if you want).</p>" +
+            '<p style="margin-top:18px; display:flex; gap:14px; flex-wrap:wrap;">' +
+              '<a class="btn-read" href="https://forms.gle/JWvRCdUQ729AjEUw8" target="_blank" rel="noopener noreferrer">Send your story <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+              '<a class="btn-ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=mythofthedayforyou@gmail.com&su=' + encodeURIComponent("Story submission — Myth of the Day") + '" target="_blank" rel="noopener noreferrer">Or email us <span aria-hidden="true">&rarr;</span></a>' +
+              '<span class="email-note">mythofthedayforyou@gmail.com</span>' +
+            "</p>" +
           "</div>" +
         "</div>" +
       "</div>"
