@@ -1100,6 +1100,58 @@ button {
 }
 
 /* ===========================
+   Share bar & more stories
+   =========================== */
+.share-bar {
+  margin: 36px 0 8px;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  background: rgba(201, 162, 90, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.share-label {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #f0e8da;
+  margin-bottom: 6px;
+}
+
+.share-sub {
+  font-size: 15px;
+  color: #cfc5b6;
+  margin: 0;
+}
+
+.share-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.share-btn {
+  min-height: 44px;
+}
+
+.share-status {
+  font-size: 14px;
+  color: var(--gold-soft);
+  min-width: 90px;
+  min-height: 1.2em;
+}
+
+.more-stories {
+  margin-top: 48px;
+  margin-bottom: 0;
+}
+
+/* ===========================
    Footer
    =========================== */
 .site-footer {

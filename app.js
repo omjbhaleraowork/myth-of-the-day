@@ -78,6 +78,18 @@
     );
   }
 
+  function pickRandomMyth(excludeId) {
+    const pool = MYTHS.filter((m) => m.id !== excludeId);
+    const list = pool.length > 0 ? pool : MYTHS;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function getRelatedMyths(myth, count) {
+    const sameOrigin = MYTHS.filter((m) => m.id !== myth.id && m.origin === myth.origin);
+    const others = MYTHS.filter((m) => m.id !== myth.id && m.origin !== myth.origin);
+    return sameOrigin.concat(others).slice(0, count);
+  }
+
   function setActiveNav(routeName) {
     document.querySelectorAll(".nav-link[data-route]").forEach((link) => {
       const isActive = link.getAttribute("data-route") === routeName;
@@ -225,6 +237,7 @@
     const index = getMythIndex(id);
     const prev = index > 0 ? MYTHS[index - 1] : null;
     const next = index < MYTHS.length - 1 ? MYTHS[index + 1] : null;
+    const related = getRelatedMyths(myth, 2);
 
     const paragraphs = myth.story
       .map((p) => "<p>" + escapeHTML(p) + "</p>")
@@ -249,6 +262,9 @@
     }
     nav += "</nav>";
 
+    const shareUrl = window.location.origin + window.location.pathname + "#/myth/" + encodeURIComponent(myth.id);
+    const shareText = myth.title + " — " + myth.summary;
+
     return (
       '<article class="story-page">' +
         '<div class="breadcrumb">' +
@@ -272,7 +288,31 @@
           "<p>" + escapeHTML(myth.moral) + "</p>" +
         "</aside>" +
         '<p class="story-source">' + escapeHTML(myth.sourceNote) + " Retelling written for this project.</p>" +
+
+        '<div class="share-bar" aria-label="Share this story">' +
+          '<div class="share-bar-text">' +
+            '<p class="share-label">Enjoyed this story?</p>' +
+            '<p class="share-sub">Share it with someone who loves myths.</p>' +
+          "</div>" +
+          '<div class="share-actions">' +
+            '<button class="btn-secondary share-btn" type="button" id="share-story" data-title="' + escapeHTML(myth.title) + '" data-text="' + escapeHTML(shareText) + '" data-url="' + escapeHTML(shareUrl) + '">Share</button>' +
+            '<button class="btn-ghost share-btn" type="button" id="copy-story-link" data-url="' + escapeHTML(shareUrl) + '">Copy link</button>' +
+            '<span class="share-status" id="share-status" aria-live="polite"></span>' +
+          "</div>" +
+        "</div>" +
+
         nav +
+
+        '<section class="section-block more-stories" aria-labelledby="more-stories-heading">' +
+          '<div class="section-head">' +
+            '<div class="section-head-left">' +
+              '<p class="section-label">Keep exploring</p>' +
+              '<h2 class="section-title" id="more-stories-heading">More legends</h2>' +
+            "</div>" +
+            '<a class="section-link" href="#/random">Surprise me <span aria-hidden="true">&rarr;</span></a>' +
+          "</div>" +
+          '<div class="myth-grid">' + related.map(mythCard).join("") + "</div>" +
+        "</section>" +
       "</article>"
     );
   }
@@ -328,6 +368,8 @@
   }
 
   // ---------- Router ----------
+  let lastMythId = null;
+
   function parseHash() {
     const hash = window.location.hash || "#/";
     const cleaned = hash.replace(/^#\/?/, "");
@@ -348,12 +390,17 @@
       html = renderArchive(currentFilter);
       routeName = "archive";
       title = "Archive — Myth of the Day";
+    } else if (parts[0] === "random") {
+      const pick = pickRandomMyth(lastMythId);
+      window.location.hash = "#/myth/" + encodeURIComponent(pick.id);
+      return;
     } else if (parts[0] === "myth" && parts[1]) {
       const myth = getMythById(parts[1]);
       html = renderMyth(parts[1]);
       routeName = "home"; // keep nav neutral; story belongs to the collection
       if (myth) {
         title = myth.title + " — Myth of the Day";
+        lastMythId = myth.id;
       } else {
         title = "Story not found — Myth of the Day";
       }
@@ -372,6 +419,7 @@
     setActiveNav(routeName);
     scrollToTop();
     wireArchiveFilters();
+    wireShareButtons();
   }
 
   // ---------- Archive filter handling ----------
@@ -399,6 +447,74 @@
         }
       });
     });
+  }
+
+  // ---------- Share buttons ----------
+  function wireShareButtons() {
+    const shareBtn = document.getElementById("share-story");
+    const copyBtn = document.getElementById("copy-story-link");
+    const status = document.getElementById("share-status");
+
+    function showStatus(msg) {
+      if (!status) return;
+      status.textContent = msg;
+      window.clearTimeout(showStatus._t);
+      showStatus._t = window.setTimeout(function () {
+        status.textContent = "";
+      }, 2200);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", async function () {
+        const title = shareBtn.getAttribute("data-title") || "Myth of the Day";
+        const text = shareBtn.getAttribute("data-text") || "";
+        const url = shareBtn.getAttribute("data-url") || window.location.href;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: title, text: text, url: url });
+            showStatus("Shared.");
+            return;
+          } catch (err) {
+            // user cancelled or share failed; fall back to copy
+          }
+        }
+        try {
+          await copyText(url);
+          showStatus("Link copied!");
+        } catch (err) {
+          showStatus("Could not copy link.");
+        }
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async function () {
+        const url = copyBtn.getAttribute("data-url") || window.location.href;
+        try {
+          await copyText(url);
+          showStatus("Link copied!");
+        } catch (err) {
+          showStatus("Could not copy link.");
+        }
+      });
+    }
   }
 
   // ---------- Init ----------
