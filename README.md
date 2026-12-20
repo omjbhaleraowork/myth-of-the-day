@@ -73,7 +73,7 @@ What changes when a reader picks another language:
 How it behaves:
 - A visitor's choice is saved in `localStorage` (`motd_lang`).
 - With no saved choice, the site follows the browser language if it is supported.
-- You can force a language with a link: `?lang=hi` or `?lang=es` (e.g. `https://myth-of-the-day.pages.dev/?lang=hi#/myth/odin-eye`).
+- You can force a language with a link: `?lang=hi` or `?lang=es` (e.g. `https://mythoftheday.in/?lang=hi#/myth/odin-eye`).
 - The page stays `lang="en"`; translated story elements get their own `lang` / `dir` attributes so fonts, screen readers, and text direction are correct for the story text.
 
 ### Add another language
