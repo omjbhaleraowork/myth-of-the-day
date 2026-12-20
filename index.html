@@ -8,13 +8,17 @@
   <title>Myth of the Day — Daily Legends from World Mythology</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <div class="page-bg" aria-hidden="true">
     <span class="glow glow-a"></span>
     <span class="glow glow-b"></span>
+  </div>
+
+  <div class="story-ambience" id="story-ambience" aria-hidden="true">
+    <canvas id="story-ambience-canvas"></canvas>
   </div>
 
   <header class="site-header">
@@ -28,6 +32,24 @@
         <a class="nav-link" href="#/archive" data-route="archive">Archive</a>
         <a class="nav-link" href="#/random" data-route="random" id="random-nav">Random</a>
         <a class="nav-link" href="#/about" data-route="about">About</a>
+        <div class="lang-switch" id="lang-switch">
+          <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Story language: English">
+            <span class="lang-globe" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.7 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.7-4-9s1.4-6.5 4-9z"/></svg>
+            </span>
+            <span class="lang-current" id="lang-current">English</span>
+            <span class="lang-caret" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" aria-label="Story language" hidden>
+            <div class="lang-menu-head" aria-hidden="true">
+              <span class="lang-menu-title">Story language</span>
+              <span class="lang-menu-sub">Only the stories change — the site stays English.</span>
+            </div>
+            <div class="lang-options" id="lang-options"></div>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -52,8 +74,10 @@
     </div>
   </footer>
 
-  <script src="myths.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="i18n.js?v=7"></script>
+  <script src="myths.js?v=7"></script>
+  <script src="story-scenes.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 
   <!-- Cloudflare Web Analytics (free): replace TOKEN with your beacon token from Cloudflare dashboard -->
   <!--

@@ -1,14 +1,16 @@
 /**
  * Myth of the Day - app.js
  * Simple hash-based router + renderer.
- * Depends on MYTHS from myths.js.
+ * Depends on MYTHS (myths.js) and MOTD (i18n.js).
  */
 (function () {
   "use strict";
 
-  const app = document.getElementById("app");
-  const footerYear = document.getElementById("footer-year");
+  var app = document.getElementById("app");
+  var footerYear = document.getElementById("footer-year");
   if (footerYear) footerYear.textContent = new Date().getFullYear();
+
+  function t(key, vars) { return MOTD.t(key, vars); }
 
   // ---------- Helpers ----------
   function escapeHTML(str) {
@@ -21,34 +23,33 @@
   }
 
   function getMythById(id) {
-    return MYTHS.find((m) => m.id === id) || null;
+    return MOTD.getMyth(id);
   }
 
   function getMythIndex(id) {
-    return MYTHS.findIndex((m) => m.id === id);
+    return MYTHS.findIndex(function (m) { return m.id === id; });
+  }
+
+  // lang/dir attributes for translated story elements only (empty in English).
+  // Site chrome stays English, so it inherits the page's lang="en".
+  function storyLang(langMyth) {
+    var code = MOTD.getLanguage();
+    if (code === "en" || !langMyth || !MOTD.hasMythTranslation(langMyth.id)) return "";
+    var info = MOTD.getLanguageMeta(code) || {};
+    return ' lang="' + escapeHTML(code) + '" dir="' + escapeHTML(info.dir || "ltr") + '"';
   }
 
   // Deterministic "myth of the day" based on local date.
   function getDailyMyth(date) {
-    const d = date || new Date();
-    // Days since epoch (local) to rotate daily
-    const localMidnight = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    const dayNumber = Math.floor(localMidnight.getTime() / 86400000);
-    const index = ((dayNumber % MYTHS.length) + MYTHS.length) % MYTHS.length;
-    return MYTHS[index];
-  }
-
-  function formatLongDate(date) {
-    return date.toLocaleDateString("en-US", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
+    var d = date || new Date();
+    var localMidnight = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var dayNumber = Math.floor(localMidnight.getTime() / 86400000);
+    var index = ((dayNumber % MYTHS.length) + MYTHS.length) % MYTHS.length;
+    return MOTD.getMyth(MYTHS[index].id);
   }
 
   function originSymbol(origin) {
-    const map = {
+    var map = {
       Greek: "&#8968;&#9670;&#8971;",
       Norse: "&#10041;",
       Japanese: "&#9788;",
@@ -65,34 +66,34 @@
     return (
       '<a class="myth-card" href="#/myth/' + encodeURIComponent(myth.id) + '">' +
         '<div class="myth-card-top">' +
-          '<span class="myth-card-origin">' + escapeHTML(myth.origin) + "</span>" +
+          '<span class="myth-card-origin">' + escapeHTML(MOTD.originLabel(myth.origin)) + "</span>" +
           '<span class="myth-card-symbol" aria-hidden="true">' + originSymbol(myth.origin) + "</span>" +
         "</div>" +
-        '<h3 class="myth-card-title">' + escapeHTML(myth.title) + "</h3>" +
-        '<p class="myth-card-summary">' + escapeHTML(myth.summary) + "</p>" +
+        '<h3 class="myth-card-title"' + storyLang(myth) + ">" + escapeHTML(myth.title) + "</h3>" +
+        '<p class="myth-card-summary"' + storyLang(myth) + ">" + escapeHTML(myth.summary) + "</p>" +
         '<div class="myth-card-footer">' +
-          "<span>" + escapeHTML(myth.readTime) + "</span>" +
-          '<span class="myth-card-cta">Read <span aria-hidden="true">&rarr;</span></span>' +
+          "<span>" + escapeHTML(MOTD.readTime(myth)) + "</span>" +
+          '<span class="myth-card-cta">' + escapeHTML(t("card.read")) + ' <span aria-hidden="true">&rarr;</span></span>' +
         "</div>" +
       "</a>"
     );
   }
 
   function pickRandomMyth(excludeId) {
-    const pool = MYTHS.filter((m) => m.id !== excludeId);
-    const list = pool.length > 0 ? pool : MYTHS;
-    return list[Math.floor(Math.random() * list.length)];
+    var pool = MYTHS.filter(function (m) { return m.id !== excludeId; });
+    var list = pool.length > 0 ? pool : MYTHS;
+    return MOTD.getMyth(list[Math.floor(Math.random() * list.length)].id);
   }
 
   function getRelatedMyths(myth, count) {
-    const sameOrigin = MYTHS.filter((m) => m.id !== myth.id && m.origin === myth.origin);
-    const others = MYTHS.filter((m) => m.id !== myth.id && m.origin !== myth.origin);
-    return sameOrigin.concat(others).slice(0, count);
+    var sameOrigin = MYTHS.filter(function (m) { return m.id !== myth.id && m.origin === myth.origin; });
+    var others = MYTHS.filter(function (m) { return m.id !== myth.id && m.origin !== myth.origin; });
+    return sameOrigin.concat(others).slice(0, count).map(function (m) { return MOTD.getMyth(m.id); });
   }
 
   function setActiveNav(routeName) {
-    document.querySelectorAll(".nav-link[data-route]").forEach((link) => {
-      const isActive = link.getAttribute("data-route") === routeName;
+    document.querySelectorAll(".nav-link[data-route]").forEach(function (link) {
+      var isActive = link.getAttribute("data-route") === routeName;
       link.classList.toggle("is-active", isActive);
       if (isActive) {
         link.setAttribute("aria-current", "page");
@@ -106,34 +107,43 @@
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }
 
+  function emailLink(subject) {
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=mythofthedayforyou@gmail.com&su=" +
+      encodeURIComponent(subject);
+  }
+
   function notFound() {
     return (
       '<div class="story-page">' +
-        '<p class="section-label">Not found</p>' +
-        '<h1 class="page-title">This story wandered off the map.</h1>' +
-        '<p class="page-intro">The myth you\'re looking for doesn\'t exist (yet). Explore the archive for tales that do.</p>' +
-        '<p style="margin-top:28px;"><a class="btn-read" href="#/archive">Browse the archive <span class="arrow" aria-hidden="true">&rarr;</span></a></p>' +
+        '<p class="section-label">' + escapeHTML(t("notfound.label")) + "</p>" +
+        '<h1 class="page-title">' + escapeHTML(t("notfound.title")) + "</h1>" +
+        '<p class="page-intro">' + escapeHTML(t("notfound.text")) + "</p>" +
+        '<p style="margin-top:28px;"><a class="btn-read" href="#/archive">' + escapeHTML(t("notfound.browse")) + ' <span class="arrow" aria-hidden="true">&rarr;</span></a></p>' +
       "</div>"
     );
   }
 
   // ---------- Views ----------
   function renderHome() {
-    const today = new Date();
-    const daily = getDailyMyth(today);
-    const others = MYTHS.filter((m) => m.id !== daily.id).slice(-3).reverse();
-    const excerpt = daily.story[0];
+    var today = new Date();
+    var daily = getDailyMyth(today);
+    var others = MYTHS
+      .filter(function (m) { return m.id !== daily.id; })
+      .slice(-3)
+      .reverse()
+      .map(function (m) { return MOTD.getMyth(m.id); });
+    var excerpt = daily.story[0];
 
     return (
       '<section class="hero">' +
         '<div class="hero-main">' +
-          '<p class="section-label hero-kicker">A daily journey into legend</p>' +
-          '<h1 class="hero-title">Timeless stories.<br><span class="title-accent">One each day.</span></h1>' +
-          '<p class="hero-lead">Short, original retellings of myths from around the world&mdash;gods, tricksters, heroes, and the truths they carried.</p>' +
+          '<p class="section-label hero-kicker">' + escapeHTML(t("home.kicker")) + "</p>" +
+          '<h1 class="hero-title">' + escapeHTML(t("home.titleA")) + '<br><span class="title-accent">' + escapeHTML(t("home.titleB")) + "</span></h1>" +
+          '<p class="hero-lead">' + escapeHTML(t("home.lead")) + "</p>" +
         "</div>" +
         '<div class="hero-aside">' +
-          '<p class="date-display">' + escapeHTML(formatLongDate(today)) + "</p>" +
-          '<p class="date-sub">Today\'s legend awaits</p>' +
+          '<p class="date-display">' + escapeHTML(MOTD.formatDate(today)) + "</p>" +
+          '<p class="date-sub">' + escapeHTML(t("home.dateSub")) + "</p>" +
         "</div>" +
       "</section>" +
 
@@ -141,28 +151,28 @@
         '<article class="featured-card">' +
           '<div class="featured-art">' +
             '<div class="art-top">' +
-              '<p class="art-origin">' + escapeHTML(daily.origin) + " Mythology</p>" +
+              '<p class="art-origin">' + escapeHTML(t("meta.originMythology", { origin: MOTD.originLabel(daily.origin) })) + "</p>" +
               '<span class="art-symbol" aria-hidden="true">' + originSymbol(daily.origin) + "</span>" +
-              '<h2 class="art-title" id="today-heading">' + escapeHTML(daily.title) + "</h2>" +
-              '<p class="art-region">' + escapeHTML(daily.region) + "</p>" +
+              '<h2 class="art-title" id="today-heading"' + storyLang(daily) + ">" + escapeHTML(daily.title) + "</h2>" +
+              '<p class="art-region"' + storyLang(daily) + ">" + escapeHTML(daily.region) + "</p>" +
             "</div>" +
             '<div class="art-bottom">' +
-              '<span><span class="dot" aria-hidden="true"></span>' + escapeHTML(daily.theme) + "</span>" +
-              "<span><span class=\"dot\" aria-hidden=\"true\"></span>" + escapeHTML(daily.readTime) + "</span>" +
+              '<span><span class="dot" aria-hidden="true"></span><span' + storyLang(daily) + ">" + escapeHTML(daily.theme) + "</span></span>" +
+              "<span><span class=\"dot\" aria-hidden=\"true\"></span>" + escapeHTML(MOTD.readTime(daily)) + "</span>" +
             "</div>" +
           "</div>" +
           '<div class="featured-body">' +
-            '<p class="card-label">Today\'s myth</p>' +
-            '<p class="featured-summary">' + escapeHTML(daily.summary) + "</p>" +
-            '<p class="featured-excerpt">' + escapeHTML(excerpt) + "</p>" +
+            '<p class="card-label">' + escapeHTML(t("home.todayLabel")) + "</p>" +
+            '<p class="featured-summary"' + storyLang(daily) + ">" + escapeHTML(daily.summary) + "</p>" +
+            '<p class="featured-excerpt"' + storyLang(daily) + ">" + escapeHTML(excerpt) + "</p>" +
             '<div class="card-meta">' +
-              "<span>" + escapeHTML(daily.origin) + "</span>" +
+              "<span>" + escapeHTML(MOTD.originLabel(daily.origin)) + "</span>" +
               '<span class="meta-sep" aria-hidden="true">&bull;</span>' +
-              "<span>" + escapeHTML(daily.theme) + "</span>" +
+              "<span" + storyLang(daily) + ">" + escapeHTML(daily.theme) + "</span>" +
               '<span class="meta-sep" aria-hidden="true">&bull;</span>' +
-              "<span>" + escapeHTML(daily.readTime) + "</span>" +
+              "<span>" + escapeHTML(MOTD.readTime(daily)) + "</span>" +
             "</div>" +
-            '<a class="btn-read" href="#/myth/' + encodeURIComponent(daily.id) + '">Read the story <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+            '<a class="btn-read" href="#/myth/' + encodeURIComponent(daily.id) + '">' + escapeHTML(t("home.readStory")) + ' <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
           "</div>" +
         "</article>" +
       "</section>" +
@@ -170,24 +180,24 @@
       '<section class="section-block" aria-labelledby="more-heading">' +
         '<div class="section-head">' +
           '<div class="section-head-left">' +
-            '<p class="section-label">The archive</p>' +
-            '<h2 class="section-title" id="more-heading">More legends to explore</h2>' +
+            '<p class="section-label">' + escapeHTML(t("home.archiveLabel")) + "</p>" +
+            '<h2 class="section-title" id="more-heading">' + escapeHTML(t("home.moreTitle")) + "</h2>" +
           "</div>" +
-          '<a class="section-link" href="#/archive">View all stories <span aria-hidden="true">&rarr;</span></a>' +
+          '<a class="section-link" href="#/archive">' + escapeHTML(t("home.viewAll")) + ' <span aria-hidden="true">&rarr;</span></a>' +
         "</div>" +
         '<div class="myth-grid">' +
           others.map(mythCard).join("") +
         "</div>" +
       "</section>" +
 
-      '<aside class="support-banner" aria-label="Share your story">' +
+      '<aside class="support-banner" aria-label="' + escapeHTML(t("home.shareStory")) + '">' +
         '<div class="support-banner-text">' +
-          "<h3>Know a legend we should tell?</h3>" +
-          "<p>Every culture carries stories worth remembering. Send us a myth from your home, family, or favorite tradition&mdash;we may feature it on Myth of the Day.</p>" +
+          "<h3>" + escapeHTML(t("home.supportTitle")) + "</h3>" +
+          "<p>" + escapeHTML(t("home.supportText")) + "</p>" +
         "</div>" +
         '<div class="support-actions">' +
-          '<a class="btn-secondary" href="https://forms.gle/JWvRCdUQ729AjEUw8" target="_blank" rel="noopener noreferrer">Share your story</a>' +
-          '<a class="btn-ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=mythofthedayforyou@gmail.com&su=' + encodeURIComponent("Story submission — Myth of the Day") + '" target="_blank" rel="noopener noreferrer">Or email us <span aria-hidden="true">&rarr;</span></a>' +
+          '<a class="btn-secondary" href="https://forms.gle/JWvRCdUQ729AjEUw8" target="_blank" rel="noopener noreferrer">' + escapeHTML(t("home.shareStory")) + "</a>" +
+          '<a class="btn-ghost" href="' + emailLink(t("site.submitSubject")) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(t("home.emailUs")) + ' <span aria-hidden="true">&rarr;</span></a>' +
           '<span class="email-note">mythofthedayforyou@gmail.com</span>' +
         "</div>" +
       "</aside>"
@@ -195,109 +205,112 @@
   }
 
   function renderArchive(filterOrigin) {
-    const origins = Array.from(new Set(MYTHS.map((m) => m.origin)));
-    const active = filterOrigin && origins.indexOf(filterOrigin) !== -1 ? filterOrigin : "All";
-    const filtered = active === "All" ? MYTHS : MYTHS.filter((m) => m.origin === active);
+    var origins = Array.from(new Set(MYTHS.map(function (m) { return m.origin; })));
+    var active = filterOrigin && origins.indexOf(filterOrigin) !== -1 ? filterOrigin : "All";
+    var filtered = (active === "All" ? MYTHS : MYTHS.filter(function (m) { return m.origin === active; }))
+      .map(function (m) { return MOTD.getMyth(m.id); });
 
-    const filterButtons = ['<button class="filter-btn' + (active === "All" ? " is-active" : "") + '" data-filter="All" type="button">All</button>']
+    var filterButtons = ['<button class="filter-btn' + (active === "All" ? " is-active" : "") + '" data-filter="All" type="button">' + escapeHTML(t("archive.all")) + "</button>"]
       .concat(
-        origins.map((o) => {
+        origins.map(function (o) {
           return (
             '<button class="filter-btn' + (active === o ? " is-active" : "") + '" data-filter="' + escapeHTML(o) + '" type="button">' +
-              escapeHTML(o) +
+              escapeHTML(MOTD.originLabel(o)) +
             "</button>"
           );
         })
       )
       .join("");
 
+    var countText = active === "All"
+      ? t("archive.showing", { count: filtered.length, stories: t(filtered.length === 1 ? "archive.story" : "archive.stories") })
+      : t("archive.showingFrom", { count: filtered.length, stories: t(filtered.length === 1 ? "archive.story" : "archive.stories"), origin: MOTD.originLabel(active) });
+
     return (
       '<div class="archive-header">' +
-        '<p class="section-label">The archive</p>' +
-        '<h1 class="page-title">Every legend, in one place.</h1>' +
-        '<p class="page-intro">Browse myths from cultures around the world. Each one is a short, original retelling of a public-domain story.</p>' +
+        '<p class="section-label">' + escapeHTML(t("archive.label")) + "</p>" +
+        '<h1 class="page-title">' + escapeHTML(t("archive.title")) + "</h1>" +
+        '<p class="page-intro">' + escapeHTML(t("archive.intro")) + "</p>" +
       "</div>" +
-      '<div class="filter-bar" aria-label="Filter by origin">' +
+      '<div class="filter-bar" aria-label="' + escapeHTML(t("archive.filterAria")) + '">' +
         filterButtons +
       "</div>" +
-      '<p class="archive-count">Showing ' + filtered.length + " " + (filtered.length === 1 ? "story" : "stories") +
-        (active !== "All" ? " from " + escapeHTML(active) + " mythology" : "") +
-      ".</p>" +
+      '<p class="archive-count">' + escapeHTML(countText) + "</p>" +
       (filtered.length > 0
         ? '<div class="myth-grid">' + filtered.map(mythCard).join("") + "</div>"
-        : '<p class="empty-state">No stories found for this filter.</p>')
+        : '<p class="empty-state">' + escapeHTML(t("archive.empty")) + "</p>")
     );
   }
 
   function renderMyth(id) {
-    const myth = getMythById(id);
+    var myth = getMythById(id);
     if (!myth) {
       return notFound();
     }
 
-    const index = getMythIndex(id);
-    const prev = index > 0 ? MYTHS[index - 1] : null;
-    const next = index < MYTHS.length - 1 ? MYTHS[index + 1] : null;
-    const related = getRelatedMyths(myth, 2);
+    var index = getMythIndex(id);
+    var prev = index > 0 ? MOTD.getMyth(MYTHS[index - 1].id) : null;
+    var next = index < MYTHS.length - 1 ? MOTD.getMyth(MYTHS[index + 1].id) : null;
+    var related = getRelatedMyths(myth, 2);
 
-    const paragraphs = myth.story
-      .map((p) => "<p>" + escapeHTML(p) + "</p>")
+    var paragraphs = myth.story
+      .map(function (p) { return "<p>" + escapeHTML(p) + "</p>"; })
       .join("");
 
-    let nav = '<nav class="story-nav" aria-label="More stories">';
+    var nav = '<nav class="story-nav" aria-label="' + escapeHTML(t("story.relatedAria")) + '">';
     if (prev) {
       nav +=
         '<a class="story-nav-link prev" href="#/myth/' + encodeURIComponent(prev.id) + '">' +
-          '<span class="story-nav-label">&larr; Previous</span>' +
-          '<span class="story-nav-title">' + escapeHTML(prev.title) + "</span>" +
+          '<span class="story-nav-label">&larr; ' + escapeHTML(t("story.prev")) + "</span>" +
+          '<span class="story-nav-title"' + storyLang(prev) + ">" + escapeHTML(prev.title) + "</span>" +
         "</a>";
     } else {
-      nav += '<span></span>';
+      nav += "<span></span>";
     }
     if (next) {
       nav +=
         '<a class="story-nav-link next" href="#/myth/' + encodeURIComponent(next.id) + '">' +
-          '<span class="story-nav-label">Next &rarr;</span>' +
-          '<span class="story-nav-title">' + escapeHTML(next.title) + "</span>" +
+          '<span class="story-nav-label">' + escapeHTML(t("story.next")) + ' &rarr;</span>' +
+          '<span class="story-nav-title"' + storyLang(next) + ">" + escapeHTML(next.title) + "</span>" +
         "</a>";
     }
     nav += "</nav>";
 
-    const shareUrl = window.location.origin + window.location.pathname + "#/myth/" + encodeURIComponent(myth.id);
-    const shareText = myth.title + " — " + myth.summary;
+    var shareUrl = window.location.origin + window.location.pathname + "#/myth/" + encodeURIComponent(myth.id);
+    var shareText = myth.title + " — " + myth.summary;
 
     return (
       '<article class="story-page">' +
         '<div class="breadcrumb">' +
-          '<a class="back-link" href="#/archive"><span aria-hidden="true">&larr;</span> Back to archive</a>' +
+          '<a class="back-link" href="#/archive"><span aria-hidden="true">&larr;</span> ' + escapeHTML(t("story.back")) + "</a>" +
         "</div>" +
         '<header class="story-header">' +
-          '<p class="section-label story-origin">' + escapeHTML(myth.origin) + " &middot; " + escapeHTML(myth.region) + "</p>" +
-          '<h1 class="story-title">' + escapeHTML(myth.title) + "</h1>" +
-          '<p class="story-summary">' + escapeHTML(myth.summary) + "</p>" +
+          '<p class="section-label story-origin">' + escapeHTML(MOTD.originLabel(myth.origin)) + " &middot; <span" + storyLang(myth) + ">" + escapeHTML(myth.region) + "</span></p>" +
+          '<h1 class="story-title"' + storyLang(myth) + ">" + escapeHTML(myth.title) + "</h1>" +
+          '<p class="story-summary"' + storyLang(myth) + ">" + escapeHTML(myth.summary) + "</p>" +
           '<div class="story-meta">' +
-            '<span class="meta-pill">' + escapeHTML(myth.theme) + "</span>" +
+            '<span class="meta-pill"' + storyLang(myth) + ">" + escapeHTML(myth.theme) + "</span>" +
             '<span class="meta-sep" aria-hidden="true">&bull;</span>' +
-            "<span>" + escapeHTML(myth.readTime) + "</span>" +
+            "<span>" + escapeHTML(MOTD.readTime(myth)) + "</span>" +
           "</div>" +
         "</header>" +
-        '<div class="story-body">' +
+        '<div class="story-body"' + storyLang(myth) + ">" +
           paragraphs +
         "</div>" +
-        '<aside class="story-moral" aria-label="Takeaway">' +
-          '<span class="story-moral-label">The takeaway</span>' +
-          "<p>" + escapeHTML(myth.moral) + "</p>" +
+        '<aside class="story-moral" aria-label="' + escapeHTML(t("story.takeaway")) + '">' +
+          '<span class="story-moral-label">' + escapeHTML(t("story.takeaway")) + "</span>" +
+          "<p" + storyLang(myth) + ">" + escapeHTML(myth.moral) + "</p>" +
         "</aside>" +
-        '<p class="story-source">' + escapeHTML(myth.sourceNote) + " Retelling written for this project.</p>" +
+        '<p class="story-source"><span' + storyLang(myth) + ">" + escapeHTML(myth.sourceNote) + "</span> " + escapeHTML(t("story.retelling")) + "</p>" +
 
-        '<div class="share-bar" aria-label="Share this story">' +
+        '<div class="share-bar" aria-label="' + escapeHTML(t("story.shareAria")) + '">' +
           '<div class="share-bar-text">' +
-            '<p class="share-label">Enjoyed this story?</p>' +
-            '<p class="share-sub">Share it with someone who loves myths.</p>' +
+            '<p class="share-label">' + escapeHTML(t("story.shareTitle")) + "</p>" +
+            '<p class="share-sub">' + escapeHTML(t("story.shareSub")) + "</p>" +
           "</div>" +
           '<div class="share-actions">' +
-            '<button class="btn-secondary share-btn" type="button" id="share-story" data-title="' + escapeHTML(myth.title) + '" data-text="' + escapeHTML(shareText) + '" data-url="' + escapeHTML(shareUrl) + '">Share</button>' +
-            '<button class="btn-ghost share-btn" type="button" id="copy-story-link" data-url="' + escapeHTML(shareUrl) + '">Copy link</button>' +
+            '<button class="btn-secondary share-btn" type="button" id="share-story" data-title="' + escapeHTML(myth.title) + '" data-text="' + escapeHTML(shareText) + '" data-url="' + escapeHTML(shareUrl) + '">' + escapeHTML(t("story.share")) + "</button>" +
+            '<button class="btn-ghost share-btn" type="button" id="copy-story-link" data-url="' + escapeHTML(shareUrl) + '">' + escapeHTML(t("story.copy")) + "</button>" +
             '<span class="share-status" id="share-status" aria-live="polite"></span>' +
           "</div>" +
         "</div>" +
@@ -307,10 +320,10 @@
         '<section class="section-block more-stories" aria-labelledby="more-stories-heading">' +
           '<div class="section-head">' +
             '<div class="section-head-left">' +
-              '<p class="section-label">Keep exploring</p>' +
-              '<h2 class="section-title" id="more-stories-heading">More legends</h2>' +
+              '<p class="section-label">' + escapeHTML(t("story.keepExploring")) + "</p>" +
+              '<h2 class="section-title" id="more-stories-heading">' + escapeHTML(t("story.more")) + "</h2>" +
             "</div>" +
-            '<a class="section-link" href="#/random">Surprise me <span aria-hidden="true">&rarr;</span></a>' +
+            '<a class="section-link" href="#/random">' + escapeHTML(t("story.surprise")) + ' <span aria-hidden="true">&rarr;</span></a>' +
           "</div>" +
           '<div class="myth-grid">' + related.map(mythCard).join("") + "</div>" +
         "</section>" +
@@ -321,34 +334,34 @@
   function renderAbout() {
     return (
       '<div class="about-page">' +
-        '<p class="section-label">About</p>' +
-        '<h1 class="page-title">Stories that outlived empires.</h1>' +
-        '<p class="page-intro">Myth of the Day is a small place to pause and read one legend from world mythology&mdash;retold simply, with respect for where it came from.</p>' +
+        '<p class="section-label">' + escapeHTML(t("about.label")) + "</p>" +
+        '<h1 class="page-title">' + escapeHTML(t("about.title")) + "</h1>" +
+        '<p class="page-intro">' + escapeHTML(t("about.intro")) + "</p>" +
 
         '<div class="about-content">' +
           '<div class="about-block">' +
-            "<h2>Why myths?</h2>" +
-            "<p>Myths are how people made sense of fear, love, power, nature, and death long before textbooks existed. They are old, but they are not dusty&mdash;the questions inside them are still ours.</p>" +
-            "<p>This site exists to make those stories easy to discover, one bite-sized read at a time.</p>" +
+            "<h2>" + escapeHTML(t("about.whyTitle")) + "</h2>" +
+            "<p>" + escapeHTML(t("about.why1")) + "</p>" +
+            "<p>" + escapeHTML(t("about.why2")) + "</p>" +
           "</div>" +
 
           '<div class="about-block">' +
-            "<h2>How it works</h2>" +
-            "<p>Each day the homepage features a different myth. You can also browse the full archive by culture, or hit <em>Random</em> when you want a surprise.</p>" +
-            "<p>Every retelling here is written originally for this project and inspired by public-domain mythic traditions.</p>" +
+            "<h2>" + escapeHTML(t("about.howTitle")) + "</h2>" +
+            "<p>" + escapeHTML(t("about.how1")) + "</p>" +
+            "<p>" + escapeHTML(t("about.how2")) + "</p>" +
           "</div>" +
 
           '<div class="about-block">' +
-            "<h2>A note on the stories</h2>" +
-            "<p>These are short retellings, not academic translations. The goal is to keep the heart of each story clear and readable while honoring its roots.</p>" +
+            "<h2>" + escapeHTML(t("about.noteTitle")) + "</h2>" +
+            "<p>" + escapeHTML(t("about.note1")) + "</p>" +
           "</div>" +
 
           '<div class="about-block about-callout">' +
-            "<h2>Share a legend</h2>" +
-            "<p>Know a myth from your culture, family, or childhood? Send it to us. We read every submission and may feature selected stories on the site (with credit, if you want).</p>" +
+            "<h2>" + escapeHTML(t("about.shareTitle")) + "</h2>" +
+            "<p>" + escapeHTML(t("about.shareText")) + "</p>" +
             '<p style="margin-top:18px; display:flex; gap:14px; flex-wrap:wrap;">' +
-              '<a class="btn-read" href="https://forms.gle/JWvRCdUQ729AjEUw8" target="_blank" rel="noopener noreferrer">Send your story <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
-              '<a class="btn-ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=mythofthedayforyou@gmail.com&su=' + encodeURIComponent("Story submission — Myth of the Day") + '" target="_blank" rel="noopener noreferrer">Or email us <span aria-hidden="true">&rarr;</span></a>' +
+              '<a class="btn-read" href="https://forms.gle/JWvRCdUQ729AjEUw8" target="_blank" rel="noopener noreferrer">' + escapeHTML(t("about.send")) + ' <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+              '<a class="btn-ghost" href="' + emailLink(t("site.submitSubject")) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(t("about.emailUs")) + ' <span aria-hidden="true">&rarr;</span></a>' +
               '<span class="email-note">mythofthedayforyou@gmail.com</span>' +
             "</p>" +
           "</div>" +
@@ -358,20 +371,20 @@
   }
 
   // ---------- Router ----------
-  let lastMythId = null;
+  var lastMythId = null;
 
   function parseHash() {
-    const hash = window.location.hash || "#/";
-    const cleaned = hash.replace(/^#\/?/, "");
-    const parts = cleaned.split("/").filter(Boolean);
-    return parts;
+    var hash = window.location.hash || "#/";
+    var cleaned = hash.replace(/^#\/?/, "");
+    return cleaned.split("/").filter(Boolean);
   }
 
   function route() {
-    const parts = parseHash();
-    let html = "";
-    let routeName = "home";
-    let title = "Myth of the Day — Daily Legends from World Mythology";
+    var parts = parseHash();
+    var html = "";
+    var routeName = "home";
+    var sceneId = null;
+    var title = t("site.title");
 
     if (parts.length === 0) {
       html = renderHome();
@@ -379,59 +392,65 @@
     } else if (parts[0] === "archive") {
       html = renderArchive(currentFilter);
       routeName = "archive";
-      title = "Archive — Myth of the Day";
+      title = t("site.titleArchive");
     } else if (parts[0] === "random") {
-      const pick = pickRandomMyth(lastMythId);
+      var pick = pickRandomMyth(lastMythId);
       window.location.hash = "#/myth/" + encodeURIComponent(pick.id);
       return;
     } else if (parts[0] === "myth" && parts[1]) {
-      const myth = getMythById(parts[1]);
+      var myth = getMythById(parts[1]);
       html = renderMyth(parts[1]);
-      routeName = "home"; // keep nav neutral; story belongs to the collection
+      routeName = "home";
       if (myth) {
-        title = myth.title + " — Myth of the Day";
+        // Browser tab title stays English; the story text itself is translated.
+        var baseMyth = MYTHS[getMythIndex(myth.id)];
+        title = t("site.titleMyth", { title: baseMyth ? baseMyth.title : myth.title });
         lastMythId = myth.id;
+        sceneId = myth.id;
       } else {
-        title = "Story not found — Myth of the Day";
+        title = t("site.titleNotFound");
       }
     } else if (parts[0] === "about") {
       html = renderAbout();
       routeName = "about";
-      title = "About — Myth of the Day";
+      title = t("site.titleAbout");
     } else {
       html = notFound();
       routeName = "home";
-      title = "Not found — Myth of the Day";
+      title = t("site.titleNotFound2");
     }
 
     app.innerHTML = html;
     document.title = title;
     setActiveNav(routeName);
+    // Gold-and-black story ambience plays only on story pages.
+    if (window.MOTD_SCENES) {
+      if (sceneId) window.MOTD_SCENES.show(sceneId);
+      else window.MOTD_SCENES.hide();
+    }
     scrollToTop();
     wireArchiveFilters();
     wireShareButtons();
   }
 
   // ---------- Archive filter handling ----------
-  let currentFilter = "All";
+  var currentFilter = "All";
 
   function wireArchiveFilters() {
-    const buttons = app.querySelectorAll(".filter-btn[data-filter]");
+    var buttons = app.querySelectorAll(".filter-btn[data-filter]");
     if (!buttons.length) return;
-    buttons.forEach((btn) => {
+    buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         currentFilter = btn.getAttribute("data-filter") || "All";
-        // Re-render archive in place
-        const parts = parseHash();
+        var parts = parseHash();
         if (parts[0] === "archive") {
           app.innerHTML = renderArchive(currentFilter);
-          document.title = "Archive — Myth of the Day";
+          document.title = t("site.titleArchive");
           setActiveNav("archive");
           wireArchiveFilters();
-          // keep scroll position near filters on filter change
-          const filterBar = app.querySelector(".filter-bar");
+          var filterBar = app.querySelector(".filter-bar");
           if (filterBar) {
-            const top = filterBar.getBoundingClientRect().top + window.scrollY - 100;
+            var top = filterBar.getBoundingClientRect().top + window.scrollY - 100;
             window.scrollTo({ top: Math.max(0, top), left: 0, behavior: "auto" });
           }
         }
@@ -441,9 +460,9 @@
 
   // ---------- Share buttons ----------
   function wireShareButtons() {
-    const shareBtn = document.getElementById("share-story");
-    const copyBtn = document.getElementById("copy-story-link");
-    const status = document.getElementById("share-status");
+    var shareBtn = document.getElementById("share-story");
+    var copyBtn = document.getElementById("copy-story-link");
+    var status = document.getElementById("share-status");
 
     function showStatus(msg) {
       if (!status) return;
@@ -459,27 +478,27 @@
         await navigator.clipboard.writeText(text);
         return true;
       }
-      const ta = document.createElement("textarea");
+      var ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
       ta.style.position = "absolute";
       ta.style.left = "-9999px";
       document.body.appendChild(ta);
       ta.select();
-      const ok = document.execCommand("copy");
+      var ok = document.execCommand("copy");
       document.body.removeChild(ta);
       return ok;
     }
 
     if (shareBtn) {
       shareBtn.addEventListener("click", async function () {
-        const title = shareBtn.getAttribute("data-title") || "Myth of the Day";
-        const text = shareBtn.getAttribute("data-text") || "";
-        const url = shareBtn.getAttribute("data-url") || window.location.href;
+        var shareTitle = shareBtn.getAttribute("data-title") || "Myth of the Day";
+        var text = shareBtn.getAttribute("data-text") || "";
+        var url = shareBtn.getAttribute("data-url") || window.location.href;
         if (navigator.share) {
           try {
-            await navigator.share({ title: title, text: text, url: url });
-            showStatus("Shared.");
+            await navigator.share({ title: shareTitle, text: text, url: url });
+            showStatus(t("story.shared"));
             return;
           } catch (err) {
             // user cancelled or share failed; fall back to copy
@@ -487,27 +506,148 @@
         }
         try {
           await copyText(url);
-          showStatus("Link copied!");
+          showStatus(t("story.copied"));
         } catch (err) {
-          showStatus("Could not copy link.");
+          showStatus(t("story.copyFail"));
         }
       });
     }
 
     if (copyBtn) {
       copyBtn.addEventListener("click", async function () {
-        const url = copyBtn.getAttribute("data-url") || window.location.href;
+        var url = copyBtn.getAttribute("data-url") || window.location.href;
         try {
           await copyText(url);
-          showStatus("Link copied!");
+          showStatus(t("story.copied"));
         } catch (err) {
-          showStatus("Could not copy link.");
+          showStatus(t("story.copyFail"));
         }
       });
     }
   }
 
+  // ---------- Language switch (story language dropdown) ----------
+  function wireLanguageSwitch() {
+    var root = document.getElementById("lang-switch");
+    var trigger = document.getElementById("lang-trigger");
+    var menu = document.getElementById("lang-menu");
+    var options = document.getElementById("lang-options");
+    if (!root || !trigger || !menu || !options) return;
+
+    function optionButtons() {
+      return Array.prototype.slice.call(options.querySelectorAll(".lang-option"));
+    }
+
+    function isOpen() {
+      return root.classList.contains("is-open");
+    }
+
+    function setOpen(open) {
+      root.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.hidden = !open;
+    }
+
+    function focusOption(index) {
+      var list = optionButtons();
+      if (!list.length) return;
+      var i = ((index % list.length) + list.length) % list.length;
+      if (list[i]) list[i].focus();
+    }
+
+    function choose(code) {
+      if (!code) return;
+      setOpen(false);
+      if (code === MOTD.getLanguage()) {
+        trigger.focus();
+        return;
+      }
+      root.classList.add("is-loading");
+      trigger.disabled = true;
+      trigger.setAttribute("aria-busy", "true");
+      MOTD.setLanguage(code).then(function () {
+        trigger.disabled = false;
+        trigger.removeAttribute("aria-busy");
+        root.classList.remove("is-loading");
+        // Wait for the Enter/Space keyup that activated the option to finish,
+        // otherwise the focused trigger would reopen the menu immediately.
+        window.setTimeout(function () {
+          if (document.activeElement === document.body || root.contains(document.activeElement)) {
+            trigger.focus();
+          }
+        }, 0);
+      });
+    }
+
+    trigger.addEventListener("click", function () {
+      var open = !isOpen();
+      setOpen(open);
+      if (open) {
+        var list = optionButtons();
+        var activeIndex = 0;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].classList.contains("is-active")) { activeIndex = i; break; }
+        }
+        focusOption(activeIndex);
+      }
+    });
+
+    trigger.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (!isOpen()) setOpen(true);
+        var list = optionButtons();
+        focusOption(event.key === "ArrowDown" ? 0 : list.length - 1);
+      }
+    });
+
+    options.addEventListener("click", function (event) {
+      var btn = event.target.closest ? event.target.closest(".lang-option") : null;
+      if (btn) choose(btn.getAttribute("data-lang"));
+    });
+
+    menu.addEventListener("keydown", function (event) {
+      var list = optionButtons();
+      var index = list.indexOf(document.activeElement);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        trigger.focus();
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        focusOption(index + 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        focusOption(index - 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        focusOption(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        focusOption(list.length - 1);
+      } else if (event.key === "Tab") {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (isOpen() && !root.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && isOpen()) {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+  }
+
   // ---------- Init ----------
-  window.addEventListener("hashchange", route);
-  route();
+  MOTD.onChange(function () { route(); });
+
+  MOTD.ready().then(function () {
+    wireLanguageSwitch();
+    window.addEventListener("hashchange", route);
+    route();
+  });
 })();

@@ -299,5 +299,23 @@ const MYTHS = [
       "Pele is honored with offerings of flowers, fruit, and respect, and her story is still told in chant and hula. Her fire destroys forests and homes, yet the same flow lays down fertile earth and lengthens the island’s shores."],
     moral: "The forces that destroy can also create—power asks for respect, not fear alone.",
     sourceNote: "Inspired by Hawaiian mythic tradition (public domain)."
+  },
+  {
+    id: "ghatotkacha",
+    title: "Ghatotkacha and the Night Battle",
+    origin: "Indian",
+    region: "Ancient India",
+    theme: "Promise & Sacrifice",
+    readTime: "3 min read",
+    summary: "A gentle giant of the forest answers his father's call and turns the tide of a war in a single night.",
+    story: [
+      "During the years the Pandavas wandered in exile, Bhima, the strongest of the five brothers, married Hidimbi, a princess of the forest spirits. Before he rejoined his brothers, Hidimbi told him she was expecting their child. Bhima blessed the unborn boy and promised that whenever his father's family needed him, he would come.",
+      "The child was Ghatotkacha, raised among the ancient trees by his mother. He grew with the strength of a storm and the heart of a devoted son. He could change his shape, stretch as tall as a mountain, and travel through the sky. Yet he remained gentle, and every evening he asked his mother to tell him stories of his father.",
+      "Years later, the great war of the Mahabharata raged at Kurukshetra. When the fighting spilled into the night, the Pandavas faced fierce demon warriors who seemed impossible to stop. Yudhishthira, the eldest brother, thought of Bhima's promise—and at that very moment, a tremendous shadow fell across the moon.",
+      "Ghatotkacha had heard the call. He bowed before his father and uncles, then rose into the dark sky like a moving mountain. With illusions, thunderous laughter, and a hundred changing forms, he scattered the enemy's night army and broke their confidence. The Kauravas turned at last to Karna, who held the Vasavi Shakti, a divine spear that could be used only once.",
+      "Karna hurled the spear. Knowing his moment had come, Ghatotkacha spread himself across the sky to shield his kin, and the blow struck him down. As he fell, he grew vast enough to crush the enemy host beneath him. The Pandavas mourned him with tears and pride—a forest son who kept his promise and gave his life for those he loved."
+    ],
+    moral: "A promise kept with love can outweigh even the longest night.",
+    sourceNote: "Inspired by the Mahabharata tradition (public domain)."
   }
 ];

@@ -9,6 +9,8 @@ A small, static "Myth of the Day" website: one legend from world mythology featu
 - **Story pages** — full retelling, a takeaway, and source note.
 - **About page** — includes a simple plan for growing and monetizing the site.
 - **Easy content** — all stories live in `myths.js`. Add a new entry and it shows up automatically.
+- **Story ambience** — each story page has a subtle, story-specific gold/black animated background (canvas) that reflects that myth’s action.
+- **Languages** — a header language switcher (English, हिन्दी, मराठी, Español) with complete story translations; only story text changes, the site stays English. See [Languages](#languages).
 
 ## Run locally
 
@@ -52,6 +54,49 @@ Tips:
 - Use a unique `id` (lowercase, hyphens). It becomes the URL: `#/myth/your-id`.
 - Write **original retellings**. Base them on public-domain myths, not copyrighted translations.
 - Keep stories short (2–3 min) so they're easy to read daily.
+
+## Languages
+
+The header has a language selector. Switching the language translates **story content only** — the site itself (nav, buttons, headings, About page, footer, dates, labels) always stays in English. Currently all 17 stories are translated into:
+
+| Code | Language | Pack file |
+| --- | --- | --- |
+| `en` | English (source) | `myths.js` |
+| `hi` | हिन्दी | `lang/hi.js` |
+| `mr` | मराठी | `lang/mr.js` |
+| `es` | Español | `lang/es.js` |
+
+What changes when a reader picks another language:
+- Story title, summary, region, theme, body paragraphs, moral, and source note — in the featured story, story archive cards, story pages, previous/next links, and related stories.
+- The browser-tab title stays in English (it is part of the site chrome).
+
+How it behaves:
+- A visitor's choice is saved in `localStorage` (`motd_lang`).
+- With no saved choice, the site follows the browser language if it is supported.
+- You can force a language with a link: `?lang=hi` or `?lang=es` (e.g. `https://myth-of-the-day.pages.dev/?lang=hi#/myth/odin-eye`).
+- The page stays `lang="en"`; translated story elements get their own `lang` / `dir` attributes so fonts, screen readers, and text direction are correct for the story text.
+
+### Add another language
+
+1. Copy `lang/es.js` to `lang/<code>.js`.
+2. Replace the 17 `myths` entries. Keep the myth ids (`prometheus-fire`, etc.) unchanged and do not add `origin`. Translate only the story fields: `title`, `region`, `theme`, `summary`, `story` (array of paragraphs), `moral`, and `sourceNote`.
+3. Register the language in `i18n.js`:
+   ```js
+   { code: "fr", native: "Français", english: "French", locale: "fr-FR", dir: "ltr", file: "lang/fr.js" }
+   ```
+   Use `dir: "rtl"` for Arabic, Hebrew, Urdu, Persian.
+4. For a non-Latin script, add font loading in `index.html` and scoped `[lang="<code>"]` typography rules in `styles.css` (see the Devanagari rules for `hi`/`mr` at the end of `styles.css`).
+
+No other code changes are needed — the selector is built from the `LANGUAGES` list, and packs load on demand, so unused languages cost nothing on page load.
+
+Translation quality policy: every listed language has a full, hand-written translation of all 17 stories. Machine-translated packs are not listed.
+
+## Story ambience
+
+Each story page shows a subtle, fixed gold-on-black animated scene behind the reading column (`story-scenes.js`). Scenes are decorative (aria-hidden), pause when the tab is hidden, and render a still frame when `prefers-reduced-motion` is enabled. A soft vignette keeps the text readable.
+
+- Add/edit a scene: in `story-scenes.js`, add `SCENES["your-myth-id"] = function (ctx, w, h, t) { ... }` (Canvas 2D, `t` is seconds). Unknown ids fall back to `SCENES.__default`.
+- The router shows a scene only on `#/myth/<id>` and hides it on other routes.
 
 ## How to make money (realistic, low-maintenance)
 
