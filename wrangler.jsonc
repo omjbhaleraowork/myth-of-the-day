@@ -11,6 +11,10 @@
   "main": "worker/index.js",
   "compatibility_date": "2025-04-01",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "mythoftheday.in", "custom_domain": true },
+    { "pattern": "www.mythoftheday.in", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./worker-assets",
     "binding": "ASSETS"
