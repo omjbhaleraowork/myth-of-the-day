@@ -291,7 +291,7 @@ export default {
         canonical: mythUrl(m.id),
         html: mythHtml(m),
         jsonLd: storyJsonLd(m),
-        cacheSeconds: 86400,
+        cacheSeconds: 300,
       });
     }
 
@@ -302,7 +302,7 @@ export default {
           "Browse every legend in the Myth of the Day archive — short, original retellings of myths from Greek, Norse, Egyptian, Indian, Japanese, and more traditions.",
         canonical: SITE + "/archive/",
         html: archiveHtml(),
-        cacheSeconds: 86400,
+        cacheSeconds: 300,
       });
     }
 
@@ -313,7 +313,7 @@ export default {
           "Myth of the Day is a small place to pause and read one legend from world mythology each day — original retellings of public-domain myths.",
         canonical: SITE + "/about/",
         html: aboutHtml(),
-        cacheSeconds: 86400,
+        cacheSeconds: 300,
       });
     }
 

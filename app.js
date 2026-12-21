@@ -64,7 +64,7 @@
 
   function mythCard(myth) {
     return (
-      '<a class="myth-card" href="#/myth/' + encodeURIComponent(myth.id) + '">' +
+      '<a class="myth-card" href="/myth/' + encodeURIComponent(myth.id) + '/">' +
         '<div class="myth-card-top">' +
           '<span class="myth-card-origin">' + escapeHTML(MOTD.originLabel(myth.origin)) + "</span>" +
           '<span class="myth-card-symbol" aria-hidden="true">' + originSymbol(myth.origin) + "</span>" +
@@ -118,7 +118,7 @@
         '<p class="section-label">' + escapeHTML(t("notfound.label")) + "</p>" +
         '<h1 class="page-title">' + escapeHTML(t("notfound.title")) + "</h1>" +
         '<p class="page-intro">' + escapeHTML(t("notfound.text")) + "</p>" +
-        '<p style="margin-top:28px;"><a class="btn-read" href="#/archive">' + escapeHTML(t("notfound.browse")) + ' <span class="arrow" aria-hidden="true">&rarr;</span></a></p>' +
+        '<p style="margin-top:28px;"><a class="btn-read" href="/archive/">' + escapeHTML(t("notfound.browse")) + ' <span class="arrow" aria-hidden="true">&rarr;</span></a></p>' +
       "</div>"
     );
   }
@@ -172,7 +172,7 @@
               '<span class="meta-sep" aria-hidden="true">&bull;</span>' +
               "<span>" + escapeHTML(MOTD.readTime(daily)) + "</span>" +
             "</div>" +
-            '<a class="btn-read" href="#/myth/' + encodeURIComponent(daily.id) + '">' + escapeHTML(t("home.readStory")) + ' <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+            '<a class="btn-read" href="/myth/' + encodeURIComponent(daily.id) + '/">' + escapeHTML(t("home.readStory")) + ' <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
           "</div>" +
         "</article>" +
       "</section>" +
@@ -183,7 +183,7 @@
             '<p class="section-label">' + escapeHTML(t("home.archiveLabel")) + "</p>" +
             '<h2 class="section-title" id="more-heading">' + escapeHTML(t("home.moreTitle")) + "</h2>" +
           "</div>" +
-          '<a class="section-link" href="#/archive">' + escapeHTML(t("home.viewAll")) + ' <span aria-hidden="true">&rarr;</span></a>' +
+          '<a class="section-link" href="/archive/">' + escapeHTML(t("home.viewAll")) + ' <span aria-hidden="true">&rarr;</span></a>' +
         "</div>" +
         '<div class="myth-grid">' +
           others.map(mythCard).join("") +
@@ -260,7 +260,7 @@
     var nav = '<nav class="story-nav" aria-label="' + escapeHTML(t("story.relatedAria")) + '">';
     if (prev) {
       nav +=
-        '<a class="story-nav-link prev" href="#/myth/' + encodeURIComponent(prev.id) + '">' +
+        '<a class="story-nav-link prev" href="/myth/' + encodeURIComponent(prev.id) + '/">' +
           '<span class="story-nav-label">&larr; ' + escapeHTML(t("story.prev")) + "</span>" +
           '<span class="story-nav-title"' + storyLang(prev) + ">" + escapeHTML(prev.title) + "</span>" +
         "</a>";
@@ -269,7 +269,7 @@
     }
     if (next) {
       nav +=
-        '<a class="story-nav-link next" href="#/myth/' + encodeURIComponent(next.id) + '">' +
+        '<a class="story-nav-link next" href="/myth/' + encodeURIComponent(next.id) + '/">' +
           '<span class="story-nav-label">' + escapeHTML(t("story.next")) + ' &rarr;</span>' +
           '<span class="story-nav-title"' + storyLang(next) + ">" + escapeHTML(next.title) + "</span>" +
         "</a>";
@@ -282,7 +282,7 @@
     return (
       '<article class="story-page">' +
         '<div class="breadcrumb">' +
-          '<a class="back-link" href="#/archive"><span aria-hidden="true">&larr;</span> ' + escapeHTML(t("story.back")) + "</a>" +
+          '<a class="back-link" href="/archive/"><span aria-hidden="true">&larr;</span> ' + escapeHTML(t("story.back")) + "</a>" +
         "</div>" +
         '<header class="story-header">' +
           '<p class="section-label story-origin">' + escapeHTML(MOTD.originLabel(myth.origin)) + " &middot; <span" + storyLang(myth) + ">" + escapeHTML(myth.region) + "</span></p>" +
@@ -323,7 +323,7 @@
               '<p class="section-label">' + escapeHTML(t("story.keepExploring")) + "</p>" +
               '<h2 class="section-title" id="more-stories-heading">' + escapeHTML(t("story.more")) + "</h2>" +
             "</div>" +
-            '<a class="section-link" href="#/random">' + escapeHTML(t("story.surprise")) + ' <span aria-hidden="true">&rarr;</span></a>' +
+            '<a class="section-link" href="/random/">' + escapeHTML(t("story.surprise")) + ' <span aria-hidden="true">&rarr;</span></a>' +
           "</div>" +
           '<div class="myth-grid">' + related.map(mythCard).join("") + "</div>" +
         "</section>" +
@@ -379,21 +379,32 @@
     return cleaned.split("/").filter(Boolean);
   }
 
-  // Clean URLs (server-rendered by the Worker: /myth/<id>/, /archive/, ...)
-  // take effect on first load; legacy hash routes keep working afterwards.
-  // A non-empty hash always wins so in-app navigation stays consistent.
+  // Clean URLs are the routes now (server-rendered by the Worker:
+  // /myth/<id>/, /archive/, /about/, /random/). Legacy hash links
+  // (#/myth/<id>, ...) are upgraded to the clean URL on sight so old
+  // shared/bookmarked links keep working without the "#" lingering.
   function parsePath() {
     var segs = window.location.pathname.split("/").filter(Boolean);
     return segs.length && ["myth", "archive", "about", "random"].indexOf(segs[0]) !== -1 ? segs : [];
   }
 
   function parseRouteParts() {
-    if (window.location.hash && window.location.hash !== "#") return parseHash();
     var pathParts = parsePath();
-    return pathParts.length ? pathParts : parseHash();
+    if (pathParts.length) return pathParts;
+    if (window.location.hash && window.location.hash !== "#") return parseHash();
+    return [];
+  }
+
+  function upgradeLegacyHash() {
+    if (!window.location.hash || window.location.hash === "#") return;
+    var legacy = parseHash();
+    if (legacy.length) {
+      window.history.replaceState({}, "", "/" + legacy.map(encodeURIComponent).join("/") + "/");
+    }
   }
 
   function route() {
+    upgradeLegacyHash();
     var parts = parseRouteParts();
     var html = "";
     var routeName = "home";
@@ -409,7 +420,8 @@
       title = t("site.titleArchive");
     } else if (parts[0] === "random") {
       var pick = pickRandomMyth(lastMythId);
-      window.location.hash = "#/myth/" + encodeURIComponent(pick.id);
+      window.history.replaceState({}, "", "/myth/" + encodeURIComponent(pick.id) + "/");
+      route();
       return;
     } else if (parts[0] === "myth" && parts[1]) {
       var myth = getMythById(parts[1]);
@@ -662,6 +674,29 @@
   MOTD.ready().then(function () {
     wireLanguageSwitch();
     window.addEventListener("hashchange", route);
+    window.addEventListener("popstate", route);
+    // SPA navigation for clean internal links: pushState + render,
+    // no full reload and no "#" in the address bar.
+    document.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      var link = event.target && event.target.closest ? event.target.closest("a") : null;
+      if (!link || link.target === "_blank") return;
+      var href = link.getAttribute("href") || "";
+      if (href.charAt(0) !== "/" || href.indexOf("//") === 0) return;
+      var url;
+      try {
+        url = new URL(link.href);
+      } catch (e) {
+        return;
+      }
+      if (url.origin !== window.location.origin) return;
+      if (!/^\/$|^\/(myth\/[^/]+\/|archive\/|about\/|random\/)$/.test(url.pathname)) return;
+      event.preventDefault();
+      if (url.pathname !== window.location.pathname) {
+        window.history.pushState({}, "", url.pathname);
+      }
+      route();
+    });
     route();
   });
 })();
