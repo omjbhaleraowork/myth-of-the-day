@@ -15,9 +15,9 @@
   // Languages with a real, hand-written story translation.
   var LANGUAGES = [
     { code: "en", native: "English", english: "English", glyph: "A", locale: "en-US", dir: "ltr" },
-    { code: "hi", native: "हिन्दी", english: "Hindi", glyph: "अ", locale: "hi-IN", dir: "ltr", file: "lang/hi.js" },
-    { code: "mr", native: "मराठी", english: "Marathi", glyph: "म", locale: "mr-IN", dir: "ltr", file: "lang/mr.js" },
-    { code: "es", native: "Español", english: "Spanish", glyph: "E", locale: "es-ES", dir: "ltr", file: "lang/es.js" }
+    { code: "hi", native: "हिन्दी", english: "Hindi", glyph: "अ", locale: "hi-IN", dir: "ltr", file: "/lang/hi.js" },
+    { code: "mr", native: "मराठी", english: "Marathi", glyph: "म", locale: "mr-IN", dir: "ltr", file: "/lang/mr.js" },
+    { code: "es", native: "Español", english: "Spanish", glyph: "E", locale: "es-ES", dir: "ltr", file: "/lang/es.js" }
   ];
 
   var UI = {
@@ -158,7 +158,7 @@
 
     pending[code] = new Promise(function (resolve) {
       var script = document.createElement("script");
-      script.src = info.file + "?v=2";
+      script.src = info.file + "?v=3";
       script.async = true;
       script.onload = function () {
         var pack = window.MOTD_I18N && window.MOTD_I18N[code];
