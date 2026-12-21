@@ -370,6 +370,23 @@
     );
   }
 
+  function renderPrivacy() {
+    return (
+      '<div class="about-page">' +
+        '<p class="section-label">Privacy</p>' +
+        '<h1 class="page-title">Privacy Policy</h1>' +
+        '<p class="page-intro">Last updated: December 2026. Myth of the Day is a free mythology story website at mythoftheday.in, operated by the Myth of the Day project. Contact: mythofthedayforyou@gmail.com.</p>' +
+        '<div class="about-content">' +
+          '<div class="about-block"><h2>What we collect</h2><p>Reading stories on this site requires no account and sets no tracking cookies of our own. When you visit, our hosting provider (Cloudflare) processes standard technical information such as pages visited, browser/device type, country, and referring site, in aggregate form, to operate and secure the site and understand readership.</p></div>' +
+          '<div class="about-block"><h2>Analytics</h2><p>We use Cloudflare Web Analytics, a cookieless measurement service, to see aggregate visit counts, most-read stories, and referrers. It does not build advertising profiles.</p></div>' +
+          '<div class="about-block"><h2>Fonts and external links</h2><p>Text fonts are loaded from Google Fonts. Stories link to external services (for example a Google Form for submissions and our Pinterest profile); those services have their own privacy policies, and this policy does not cover them.</p></div>' +
+          '<div class="about-block"><h2>Story submissions</h2><p>If you send us a story suggestion by email or form, we use it only to review and possibly publish a retelling, with credit when requested. We do not sell personal information.</p></div>' +
+          '<div class="about-block"><h2>Your choices</h2><p>To ask what information we hold about you, or to request correction or deletion, email mythofthedayforyou@gmail.com and we will respond.</p></div>' +
+        "</div>" +
+      "</div>"
+    );
+  }
+
   // ---------- Router ----------
   var lastMythId = null;
 
@@ -385,7 +402,7 @@
   // shared/bookmarked links keep working without the "#" lingering.
   function parsePath() {
     var segs = window.location.pathname.split("/").filter(Boolean);
-    return segs.length && ["myth", "archive", "about", "random"].indexOf(segs[0]) !== -1 ? segs : [];
+    return segs.length && ["myth", "archive", "about", "privacy", "random"].indexOf(segs[0]) !== -1 ? segs : [];
   }
 
   function parseRouteParts() {
@@ -440,6 +457,10 @@
       html = renderAbout();
       routeName = "about";
       title = t("site.titleAbout");
+    } else if (parts[0] === "privacy") {
+      html = renderPrivacy();
+      routeName = "about";
+      title = "Privacy Policy — Myth of the Day";
     } else {
       html = notFound();
       routeName = "home";
@@ -690,7 +711,7 @@
         return;
       }
       if (url.origin !== window.location.origin) return;
-      if (!/^\/$|^\/(myth\/[^/]+\/|archive\/|about\/|random\/)$/.test(url.pathname)) return;
+      if (!/^\/$|^\/(myth\/[^/]+\/|archive\/|about\/|privacy\/|random\/)$/.test(url.pathname)) return;
       event.preventDefault();
       if (url.pathname !== window.location.pathname) {
         window.history.pushState({}, "", url.pathname);
