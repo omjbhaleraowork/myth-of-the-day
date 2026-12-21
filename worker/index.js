@@ -21,6 +21,8 @@
 import MYTHS from "./myths.json" with { type: "json" };
 
 const SITE = "https://mythoftheday.in";
+// IndexNow key (public by design - served at /<key>.txt for verification).
+const INDEXNOW_KEY = "d4a826631344472dba228764542a0b5a";
 const REDIRECT_HOSTS = new Set(["www.mythoftheday.in", "myth-of-the-day.pages.dev"]);
 
 function esc(s) {
@@ -234,6 +236,12 @@ export default {
     }
 
     const path = url.pathname;
+
+    if (path === `/${INDEXNOW_KEY}.txt`) {
+      return new Response(INDEXNOW_KEY, {
+        headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" },
+      });
+    }
 
     if (path === "/robots.txt") {
       return new Response(ROBOTS_TXT, {
