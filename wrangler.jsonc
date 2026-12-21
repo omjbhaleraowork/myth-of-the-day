@@ -1,0 +1,18 @@
+{
+  // Cloudflare Worker with static assets.
+  // Deploy (after `npx wrangler login`):
+  //   node scripts/sync-worker-data.mjs
+  //   npx wrangler deploy
+  // Then attach the custom domains mythoftheday.in and
+  // www.mythoftheday.in to this Worker (Workers & Pages -> this worker ->
+  // Settings -> Domains & Routes). The legacy Pages project stays as a
+  // fallback until the Worker is verified live.
+  "name": "myth-of-the-day",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-04-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./worker-assets",
+    "binding": "ASSETS"
+  }
+}

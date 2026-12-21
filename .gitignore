@@ -1,3 +1,5 @@
 .env
 pinterest-pins/pinterest-posted.json
 pinterest-pins/pinterest-boards.json
+worker-assets/
+.wrangler/

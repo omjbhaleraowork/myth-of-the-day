@@ -276,7 +276,7 @@
     }
     nav += "</nav>";
 
-    var shareUrl = window.location.origin + window.location.pathname + "#/myth/" + encodeURIComponent(myth.id);
+    var shareUrl = window.location.origin + "/myth/" + encodeURIComponent(myth.id) + "/";
     var shareText = myth.title + " — " + myth.summary;
 
     return (
@@ -379,8 +379,22 @@
     return cleaned.split("/").filter(Boolean);
   }
 
+  // Clean URLs (server-rendered by the Worker: /myth/<id>/, /archive/, ...)
+  // take effect on first load; legacy hash routes keep working afterwards.
+  // A non-empty hash always wins so in-app navigation stays consistent.
+  function parsePath() {
+    var segs = window.location.pathname.split("/").filter(Boolean);
+    return segs.length && ["myth", "archive", "about", "random"].indexOf(segs[0]) !== -1 ? segs : [];
+  }
+
+  function parseRouteParts() {
+    if (window.location.hash && window.location.hash !== "#") return parseHash();
+    var pathParts = parsePath();
+    return pathParts.length ? pathParts : parseHash();
+  }
+
   function route() {
-    var parts = parseHash();
+    var parts = parseRouteParts();
     var html = "";
     var routeName = "home";
     var sceneId = null;
@@ -442,7 +456,7 @@
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         currentFilter = btn.getAttribute("data-filter") || "All";
-        var parts = parseHash();
+        var parts = parseRouteParts();
         if (parts[0] === "archive") {
           app.innerHTML = renderArchive(currentFilter);
           document.title = t("site.titleArchive");

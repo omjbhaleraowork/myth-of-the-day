@@ -130,6 +130,24 @@ Each story page shows a subtle, fixed gold-on-black animated scene behind the re
 
 No build step needed.
 
+## Cloudflare Worker (SEO rendering)
+
+The live site runs on Cloudflare. `worker/index.js` server-renders crawlable
+clean URLs (`/myth/<id>/`, `/archive/`, `/about/`, `/sitemap.xml`,
+`/robots.txt`) with per-story titles, meta descriptions, canonical/OG tags,
+and JSON-LD, then falls back to the static assets in `worker-assets/`.
+The browser app still understands the legacy `#/myth/<id>` hash routes.
+
+After editing `myths.js`, regenerate the Worker's data + staged assets:
+
+```powershell
+node scripts/sync-worker-data.mjs
+```
+
+Deploy with `npx wrangler deploy` (after `npx wrangler login`), then attach
+`mythoftheday.in` / `www.mythoftheday.in` to the Worker in the dashboard.
+Submit `https://mythoftheday.in/sitemap.xml` in Google Search Console.
+
 ## Notes
 
 - The "daily" myth is chosen deterministically from the date, so it works on a static host with no backend.
