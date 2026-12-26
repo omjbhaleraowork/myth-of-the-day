@@ -335,5 +335,23 @@ const MYTHS = [
     ],
     moral: "On the darkest night, one shared light can carry a whole valley home.",
     sourceNote: "An original solstice retelling inspired by ancient Greek mythic tradition (public domain)."
+  },
+  {
+    id: "the-nativity",
+    title: "The Nativity",
+    origin: "Christian",
+    region: "Bethlehem",
+    theme: "Light & Hope",
+    readTime: "2 min read",
+    summary: "On the darkest night of the year, a bright star leads travellers to a newborn king in a humble manger.",
+    story: [
+      "Long ago, in the small town of Bethlehem, the inns were full and the streets crowded. Travellers had come from every road for the census, and Mary and Joseph, weary from their journey, found no room anywhere — only a quiet stable at the edge of town.",
+      "There, in the straw of the manger, Mary laid her newborn son. Outside, shepherds watched their flocks beneath a sky full of stars, when suddenly a brilliant light shone down and an angel appeared with glad news: a Saviour had been born that night in Bethlehem.",
+      "The shepherds hurried through the dark streets and found the child exactly as the angel had said, lying in the manger, with Mary and Joseph beside him. They went away rejoicing, telling everyone they met.",
+      "In the east, wise men who studied the stars saw a new bright star rising and understood what it meant. Leaving their homes and gifts of gold, frankincense, and myrrh behind, they followed its light across deserts and hills until it stopped over the little house in Bethlehem.",
+      "There they knelt and opened their treasures before the child. And every Christmas since, families still light candles on the darkest nights of winter, remembering that first light — a star in the sky, and a small flame of hope in a stable, that changed the world."
+    ],
+    moral: "The brightest light often arrives in the humblest place.",
+    sourceNote: "An original retelling of the Nativity story (public domain traditions)."
   }
 ];

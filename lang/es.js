@@ -284,6 +284,22 @@ window.MOTD_I18N.es = {
       ],
       moral: "En la noche más oscura, una luz compartida puede llevar a casa a todo un valle.",
       sourceNote: "Un relato original de solsticio inspirado en la antigua tradición mítica griega (dominio público)."
+    },
+
+    "the-nativity": {
+      title: "La Natividad",
+      region: "Belén",
+      theme: "Luz y esperanza",
+      summary: "En la noche más oscura del año, una estrella brillante guía a unos viajeros hasta un rey recién nacido en un humilde pesebre.",
+      story: [
+        "Hace mucho tiempo, en el pequeño pueblo de Belén, las posadas estaban llenas y las calles atestadas de gente. Los viajeros habían llegado por todos los caminos para el censo, y María y José, cansados de su viaje, no encontraron lugar en ninguna parte: solo un establo tranquilo en las afueras del pueblo.",
+        "Allí, en la paja del pesebre, María acostó a su hijo recién nacido. Afuera, los pastores cuidaban sus rebaños bajo un cielo lleno de estrellas, cuando de repente una luz brillante brilló sobre ellos y apareció un ángel con buenas noticias: esa noche había nacido un Salvador en Belén.",
+        "Los pastores corrieron por las calles oscuras y encontraron al niño exactamente como el ángel había dicho, acostado en el pesebre, con María y José a su lado. Se fueron regocijándose, contándoselo a todos los que encontraban.",
+        "En oriente, los sabios que estudiaban las estrellas vieron alzarse una nueva estrella brillante y comprendieron lo que significaba. Dejando sus hogares y sus regalos de oro, incienso y mirra, siguieron su luz a través de desiertos y colinas hasta que se detuvo sobre la pequeña casa de Belén.",
+        "Allí se arrodillaron y abrieron sus tesoros ante el niño. Y cada Navidad desde entonces, las familias encienden velas en las noches más oscuras del invierno, recordando aquella primera luz: una estrella en el cielo, y una pequeña llama de esperanza en un establo, que cambió al mundo."
+      ],
+      moral: "La luz más brillante suele llegar en el lugar más humilde.",
+      sourceNote: "Un relato original de la historia de la Natividad (tradiciones de dominio público)."
     }
   }
 };
