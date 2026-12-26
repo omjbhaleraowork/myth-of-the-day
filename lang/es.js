@@ -268,6 +268,22 @@ window.MOTD_I18N.es = {
       ],
       moral: "Una promesa cumplida por amor puede pesar más que la noche más larga.",
       sourceNote: "Inspirado en la tradición del Mahabharata (dominio público)."
+    },
+
+    "zeus-solstice-gift": {
+      title: "Zeus y el regalo del solsticio",
+      region: "La antigua Grecia",
+      theme: "Luz y generosidad",
+      summary: "En la noche más oscura del año, Zeus envía luz montaña abajo para que ningún hogar quede frío.",
+      story: [
+        "En los viejos tiempos, el solsticio de invierno era la noche más larga y oscura del año. La nieve había sellado los caminos de montaña, los ríos dormían bajo el hielo, y en los valles bajo el Olimpo, los pequeños hogares ardían bajos, con miedo de que la luz nunca regresara.",
+        "Aquel año, el frío llegó temprano y se quedó. Los fuegos temblaban en aldeas lejanas, y los niños hacían a sus madres la pregunta que todos temían pronunciar en voz alta: ¿se había ido el sol para siempre?",
+        "Zeus los oyó desde su trono sobre las nubes. Miró hacia el valle oscuro y vio cien llamas diminutas haciendo todo lo posible contra la noche. El rey de los dioses, acostumbrado al trueno y al juicio, sintió que algo más tranquilo se removía en su interior.",
+        "Así que en la noche del solsticio, Zeus levantó la mano y envió un regalo montaña abajo: esta vez no un rayo, sino luz. Un resplandor lento y amable se derramó por los pasos, tocando los tejados de dorado y encontrando cada hogar que aún ardía. Aldea tras aldea, la oscuridad aflojó su agarre.",
+        "La gente encendió faroles y los colocó en sus ventanas, para que los viajeros en los caminos nevados pudieran encontrar el camino de regreso a casa. Y cada año después, en la noche más oscura, recordaban: incluso el rey del trueno puede elegir ser amable, y la llama más pequeña, compartida, basta para sobrevivir al invierno."
+      ],
+      moral: "En la noche más oscura, una luz compartida puede llevar a casa a todo un valle.",
+      sourceNote: "Un relato original de solsticio inspirado en la antigua tradición mítica griega (dominio público)."
     }
   }
 };
