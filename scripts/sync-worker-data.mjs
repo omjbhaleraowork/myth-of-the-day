@@ -1,9 +1,10 @@
-// Syncs the browser MYTHS array (myths.js, the single source of truth)
-// into worker/myths.json for the Cloudflare Worker, and regenerates the
-// static sitemap.xml / robots.txt fallbacks served when the Worker is not
-// in front (e.g. the legacy Pages deployment).
+// Syncs the browser MYTHS array (src/js/myths.js, the single source of truth)
+// into worker/myths.json for the Cloudflare Worker, regenerates the static
+// sitemap.xml / robots.txt, and stages runtime files into worker-assets/
+// (src/ layout: index.html + styles.css at src/, JS in src/js/, per-story
+// scenes in src/scenes/, translated packs in lang/).
 //
-// Run after editing myths.js:  node scripts/sync-worker-data.mjs
+// Run after editing src/js/myths.js:  node scripts/sync-worker-data.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ import vm from "node:vm";
 const SITE = "https://mythoftheday.in";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-const code = readFileSync(join(root, "myths.js"), "utf8");
+const code = readFileSync(join(root, "src/js/myths.js"), "utf8");
 const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(code + "\n;globalThis.__MYTHS = MYTHS;", sandbox);
@@ -57,7 +58,13 @@ writeFileSync(
 const staging = join(root, "worker-assets");
 rmSync(staging, { recursive: true, force: true });
 mkdirSync(staging, { recursive: true });
-for (const f of ["index.html", "app.js", "i18n.js", "myths.js", "story-scenes.js", "styles.css", "sitemap.xml", "robots.txt"]) {
+cpSync(join(root, "src/index.html"), join(staging, "index.html"));
+cpSync(join(root, "src/styles.css"), join(staging, "styles.css"));
+for (const f of ["app.js", "views.js", "share.js", "lang-switch.js", "i18n.js", "myths.js", "scenes.js"]) {
+  cpSync(join(root, "src/js", f), join(staging, f));
+}
+cpSync(join(root, "src/scenes"), join(staging, "scenes"), { recursive: true });
+for (const f of ["sitemap.xml", "robots.txt"]) {
   cpSync(join(root, f), join(staging, f));
 }
 cpSync(join(root, "lang"), join(staging, "lang"), { recursive: true });
