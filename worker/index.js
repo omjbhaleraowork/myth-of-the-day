@@ -38,6 +38,93 @@ function mythUrl(id) {
   return `${SITE}/myth/${encodeURIComponent(id)}/`;
 }
 
+// Global-SEO titles/descriptions: question-style, origin-first, no URL change.
+const SEO_OVERRIDES = {
+  "pele-fire-goddess": {
+    title: "Pele, the Fire Goddess — Hawaiian Mythology Story | Myth of the Day",
+    description:
+      "Who is Pele, the Hawaiian goddess of fire? Read the short Polynesian myth of the volcano goddess who journeyed island to island and settled in a crater of living flame — and what it means.",
+  },
+  "maui-sun": {
+    title: "Māui Snares the Sun — Polynesian Mythology Story | Myth of the Day",
+    description:
+      "Why did Māui lasso the sun? Read the short Polynesian myth of the trickster demigod who slowed the sun to give people longer days, and its meaning.",
+  },
+  "odin-eye": {
+    title: "Odin's Eye — Why Odin Gave Up His Eye | Norse Mythology Story",
+    description:
+      "Why did Odin give up his eye? Read the short Norse myth of the Allfather trading an eye for a drink from Mimir's well of wisdom, and its meaning.",
+  },
+  "thor-world-serpent": {
+    title: "Thor and the World Serpent — Norse Mythology Story | Myth of the Day",
+    description:
+      "Thor fishes for Jörmungandr, the World Serpent. Read the short Norse myth of Thor rowing to the edge of the ocean to bait the serpent — and why it matters.",
+  },
+  "prometheus-fire": {
+    title: "Prometheus Steals Fire — Greek Mythology Story & Moral | Myth of the Day",
+    description:
+      "What does Prometheus stealing fire symbolize? Read the short Greek myth of the Titan who defied Zeus to give humanity fire, and the moral behind it.",
+  },
+  "persephone-pomegranate": {
+    title: "Persephone and the Pomegranate — Why Are There Seasons? | Greek Myth",
+    description:
+      "Why are there seasons in Greek myth? Read the short story of Persephone, Hades, and the pomegranate seeds that split her year between earth and the underworld.",
+  },
+  "amaterasu-cave": {
+    title: "Amaterasu and the Heavenly Cave — Japanese Mythology Story",
+    description:
+      "Why did Amaterasu hide in a cave? Read the short Japanese myth of the sun goddess plunging the world into darkness — and how the gods lured her back.",
+  },
+  "ra-secret-name": {
+    title: "Ra and the Secret Name — Egyptian Mythology Story | Myth of the Day",
+    description:
+      "How did Isis learn Ra's secret name? Read the short Egyptian myth where the goddess Isis tricks the sun god into revealing his true name to heal him.",
+  },
+  "isis-searches-osiris": {
+    title: "Isis Searches for Osiris — Egyptian Mythology Story | Myth of the Day",
+    description:
+      "Read the short Egyptian myth of Isis searching for Osiris after his murder — a journey of love and perseverance to find and restore the scattered king.",
+  },
+  "inanna-descent": {
+    title: "Inanna's Descent to the Underworld — Mesopotamian Myth | Myth of the Day",
+    description:
+      "Read the short Mesopotamian myth of Inanna journeying through the seven gates of the underworld into the land of the dead — and returning transformed.",
+  },
+  "gilgamesh-secret-life": {
+    title: "Gilgamesh and the Secret of Life — Mesopotamian Myth | Myth of the Day",
+    description:
+      "Read the short Mesopotamian epic of Gilgamesh searching for eternal life — a king who has everything learns what truly lasts.",
+  },
+  "hero-twins": {
+    title: "The Hero Twins — Mayan Mythology Story of the Lords of Death",
+    description:
+      "Who are the Mayan Hero Twins? Read the short Popol Vuh myth of two brothers outwitting the Lords of Death in Xibalba with wit and a deadly ball game.",
+  },
+  "feathered-serpent-maize": {
+    title: "Feathered Serpent and the People of Maize — Mayan Myth Story",
+    description:
+      "Read the short Mayan myth of Kukulkan, the Feathered Serpent: the gods tried mud, then wood, but only people made from maize could remember their makers.",
+  },
+  "urashima-taro": {
+    title: "Urashima Taro — Japanese Myth of the Undersea Palace | Myth of the Day",
+    description:
+      "Read the short Japanese folktale of Urashima Taro, the kind fisherman who visited an undersea palace and discovered time moves differently below the waves.",
+  },
+};
+
+function seoTitle(m) {
+  if (SEO_OVERRIDES[m.id]?.title) return SEO_OVERRIDES[m.id].title;
+  if (m.origin === "Christian") return `${m.title} — Christmas Story of Bethlehem | Myth of the Day`;
+  return `${m.title} — ${m.origin} Mythology Story | Myth of the Day`;
+}
+
+function seoDescription(m) {
+  if (SEO_OVERRIDES[m.id]?.description) return SEO_OVERRIDES[m.id].description;
+  if (m.origin === "Christian")
+    return `${m.summary} Read the full short retelling and its meaning on Myth of the Day.`;
+  return `${m.summary} Read the full short ${m.origin} mythology retelling and its meaning on Myth of the Day.`;
+}
+
 function dailyMyth() {
   const d = new Date();
   const dayNumber = Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000);
@@ -310,8 +397,8 @@ export default {
         return new Response(res.body, { status: 404, headers: res.headers });
       }
       return renderPage(env, request, {
-        title: `${m.title} — Myth of the Day`,
-        description: `${m.summary} ${m.moral}`,
+        title: seoTitle(m),
+        description: seoDescription(m),
         canonical: mythUrl(m.id),
         html: mythHtml(m),
         jsonLd: storyJsonLd(m),
@@ -321,9 +408,9 @@ export default {
 
     if (path === "/archive/") {
       return renderPage(env, request, {
-        title: "Archive — Myth of the Day",
+        title: "World Mythology Archive — Short Stories & Morals | Myth of the Day",
         description:
-          "Browse every legend in the Myth of the Day archive — short, original retellings of myths from Greek, Norse, Egyptian, Indian, Japanese, and more traditions.",
+          "Browse short world mythology stories with morals — Greek, Norse, Egyptian, Japanese, Hawaiian, Mayan, Mesopotamian, Indian, and more myths retold simply.",
         canonical: SITE + "/archive/",
         html: archiveHtml(),
         cacheSeconds: 300,
