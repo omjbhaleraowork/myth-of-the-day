@@ -60,6 +60,9 @@ rmSync(staging, { recursive: true, force: true });
 mkdirSync(staging, { recursive: true });
 cpSync(join(root, "src/index.html"), join(staging, "index.html"));
 cpSync(join(root, "src/styles.css"), join(staging, "styles.css"));
+for (const f of ["favicon.ico", "favicon-32x32.png", "favicon-16x16.png", "apple-touch-icon.png"]) {
+  cpSync(join(root, "src", f), join(staging, f));
+}
 for (const f of ["app.js", "views.js", "share.js", "lang-switch.js", "i18n.js", "myths.js", "scenes.js"]) {
   cpSync(join(root, "src/js", f), join(staging, f));
 }
